@@ -926,6 +926,80 @@ export const calculators = [
     "lastUpdated": "July 2026",
     },
   {
+    "id": "ppc-roi-calculator",
+    "slug": "ppc-roi-calculator",
+    "category": "marketing",
+    "title": "PPC ROI Calculator",
+    "description": "Calculate PPC ROI from ad spend, CPC, conversion rate, and average order value, with simple and fully-loaded results.",
+    "fields": [
+  {
+    "name": "budget",
+    "label": "Ad spend / campaign budget",
+    "value": 10000
+  },
+  {
+    "name": "cpc",
+    "label": "Cost per click (CPC)",
+    "value": 1.2
+  },
+  {
+    "name": "conversionRate",
+    "label": "Conversion rate (%)",
+    "value": 2.5,
+    "max": 100
+  },
+  {
+    "name": "avgOrderValue",
+    "label": "Average order value",
+    "value": 75
+  },
+  {
+    "name": "agencyFees",
+    "label": "Management / agency fees",
+    "value": 1000,
+    "optional": true
+  },
+  {
+    "name": "creativeCost",
+    "label": "Creative production cost",
+    "value": 500,
+    "optional": true
+  }
+],
+    "compute": (v) => {
+      const budget = Math.max(Number(v.budget) || 0, 0);
+      const cpc = Math.max(Number(v.cpc) || 0, 0);
+      const conversionRate = Math.max(Number(v.conversionRate) || 0, 0);
+      const avgOrderValue = Math.max(Number(v.avgOrderValue) || 0, 0);
+      const agencyFees = Math.max(Number(v.agencyFees) || 0, 0);
+      const creativeCost = Math.max(Number(v.creativeCost) || 0, 0);
+      const clicks = cpc > 0 ? budget / cpc : 0;
+      const conversions = clicks * (conversionRate / 100);
+      const revenue = conversions * avgOrderValue;
+      const simpleCost = budget;
+      const fullyLoadedCost = budget + agencyFees + creativeCost;
+      const simpleRoi = simpleCost > 0 ? ((revenue - simpleCost) / simpleCost) * 100 : 0;
+      const fullyLoadedRoi = fullyLoadedCost > 0 ? ((revenue - fullyLoadedCost) / fullyLoadedCost) * 100 : 0;
+      const roas = simpleCost > 0 ? revenue / simpleCost : 0;
+      return {
+        simpleRoi: Number.isFinite(simpleRoi) ? simpleRoi : 0,
+        fullyLoadedRoi: Number.isFinite(fullyLoadedRoi) ? fullyLoadedRoi : 0,
+        roas: Number.isFinite(roas) ? roas : 0,
+        clicks: Number.isFinite(clicks) ? clicks : 0,
+        conversions: Number.isFinite(conversions) ? conversions : 0,
+        revenue: Number.isFinite(revenue) ? revenue : 0
+      };
+    },
+    "formula": "(clicks x conversion rate x AOV - total cost) / total cost x 100",
+    "resultLabel": "PPC ROI",
+    "unit": "%",
+    "lastUpdated": "September 2026",
+    "relatedGuide": {
+  "slug": "ppc-roi-calculator-guide",
+  "title": "PPC ROI Calculator: How to Calculate Return on Investment from Paid Search"
+},
+    },
+  {
     "id": "cpc-calculator",
     "slug": "cpc-calculator",
     "category": "marketing",

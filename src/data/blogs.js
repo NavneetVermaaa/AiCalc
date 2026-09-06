@@ -626,6 +626,7 @@ const article3 = {
         { name: "Percentage Increase Calculator", description: "Calculate the percentage increase or decrease between two values.", to: "/calculator/percentage-increase-calculator" }
       ]
     },
+    { type: "text", content: "If you are planning paid search from first principles, the PPC ROI Calculator: How to Calculate Return on Investment from Paid Search guide walks the same clicks-to-revenue math with worked numbers, and the PPC ROI Calculator returns simple and fully-loaded results with ROAS alongside." },
     {
       type: "cta",
       slug: "roas-calculator",
@@ -4708,7 +4709,189 @@ const article21 = {
   ]
 };
 
-const realArticles = [article10, article1, article2, article3, article4, article5, article6, article7, article8, article9, article11, article12, article13, article14, article15, article16, article17, article18, article19, article20, article21];
+const article22 = {
+  published: true,
+  wordCount: 2109,
+  readingTime: 11,
+  slug: "ppc-roi-calculator-guide",
+  title: "PPC ROI Calculator: How to Calculate Return on Investment from Paid Search",
+  metaTitle: "How to Calculate PPC ROI: Formula, Benchmarks & Guide",
+  description: "Calculate PPC ROI from ad spend, CPC, conversion rate, and AOV. Get the formula, PPC ROI benchmarks by channel, and a free fully-loaded ROI calculator.",
+  category: "growth-analytics",
+  categoryTitle: "Growth Analytics",
+  date: "2026-09-06",
+  publishedDate: "2026-09-06",
+  updatedDate: "2026-09-06",
+  author: "Navneet V",
+  tags: ["PPC ROI", "how to calculate PPC ROI", "PPC ROI benchmark", "pay per click", "Google Ads ROI", "ROAS", "paid search", "marketing ROI", "PPC calculator"],
+  faq: [
+    {
+      question: "What is a good PPC ROI benchmark?",
+      answer: "For many ecommerce teams, 100-250% PPC ROI on media spend is a healthy range. Exactly what counts as good depends on your margin, average order value, and cost structure: a business netting 40% on every order can thrive at 100% ROI, while one netting 15% needs a much higher number. Compare against your own channel trends rather than chasing a universal target."
+    },
+    {
+      question: "How is PPC ROI different from ROAS?",
+      answer: "PPC ROI subtracts cost from revenue before dividing and expresses the result as a percentage of the investment, so it can go negative and it answers a profitability question. ROAS divides revenue by media spend only and can never drop below zero, so it answers a media-efficiency question. A campaign can report a strong ROAS and a negative fully-loaded PPC ROI at the same time."
+    },
+    {
+      question: "Does PPC ROI need to include agency fees and creative costs?",
+      answer: "It should if the number is for real decisions. Simple PPC ROI counts media spend only, which is right for benchmarking channels. Fully-loaded PPC ROI adds management fees, creative production, and tooling, and is the number finance will reconcile to. Teams that quote only the media number routinely overstate profitability by 15-30%."
+    },
+    {
+      question: "What is the formula for PPC ROI?",
+      answer: "PPC ROI = (Revenue − Ad Spend) ÷ Ad Spend × 100. Revenue is built from clicks × conversion rate × average order value, where clicks = ad spend ÷ CPC. For fully-loaded ROI, use ad spend plus management fees and creative costs as the denominator and the cost subtracted from revenue."
+    },
+    {
+      question: "What is the break-even CPC for PPC?",
+      answer: "Break-even CPC is average order value × conversion rate. With a $75 average order value and a 2.5% conversion rate you can pay $1.88 per click and still cover media spend; pay more and every sale loses money at the media level before fees and creative are even counted."
+    },
+    {
+      question: "Why does my PPC ROI look lower than the platform's reported ROAS?",
+      answer: "Ad platforms report revenue against media spend only, using their own attribution window. Your PPC ROI adds management fees, creative, and often a different attribution view. Differences are normal; a large persistent gap usually means either a tracking mismatch or a genuinely thin margin once all costs are included."
+    }
+  ],
+  sections: [
+    { type: "text", content: "Your ad platform reports a 3.8x ROAS on last month's paid search. Your finance team looks at the same spend and asks where the 3.8x went. Both readings can be right at the same time: ROAS measures media efficiency, while PPC ROI measures whether the campaign actually pays for itself after every cost. The gap between those two numbers is where profitable scaling either happens or quietly dies." },
+    { type: "text", content: "PPC ROI is the metric that connects ad spend to business profit. It runs every Google Ads, Meta, and Bing campaign through the same chain: how many clicks your budget buys, how many of those clicks become customers, and what those customers are worth. Once you can answer those three questions, PPC ROI is simple arithmetic, and you can stop relying on the platform dashboard's flattering numbers." },
+    {
+      type: "takeaways",
+      items: [
+        "PPC ROI = (Revenue − Cost) ÷ Cost × 100, where revenue flows from clicks × conversion rate × average order value",
+        "Simple PPC ROI counts media spend only; fully-loaded PPC ROI adds agency fees and creative production, which can cut a 56% return down to 36%",
+        "ROAS tells you how much revenue each media dollar buys; PPC ROI tells you whether the campaign is profitable",
+        "Break-even CPC equals average order value × conversion rate — pay more per click than that ceiling and every sale loses money",
+        "Directional ROI runs from roughly 30-150% on TikTok and display to 150-400% on high-intent Google Search, but your margin sets the real target"
+      ]
+    },
+    { type: "text", content: "This guide walks through the PPC ROI formula from first principles, applies it to a full worked example, separates simple from fully-loaded ROI, and gives benchmarks by channel so you can tell a healthy campaign from a vanity metric. It also covers the decision framework to use once you have the number, and the checklist to run before every scale decision." },
+    {
+      type: "definition",
+      term: "PPC ROI",
+      definition: "PPC ROI (pay-per-click return on investment) measures the percentage profit a paid search or paid social campaign earns relative to the money invested in it. Unlike ROAS, which is a revenue multiplier that can never go below zero, PPC ROI subtracts cost from revenue first, so a campaign can report a healthy ROAS and a negative ROI at the same time.",
+      example: "A campaign that spends $10,000 and earns $15,625 returns a $5,625 profit on the investment, a 56.25% PPC ROI."
+    },
+    { type: "heading", content: "How to Calculate PPC ROI" },
+    {
+      type: "formula",
+      label: "PPC ROI Formula",
+      formula: "PPC ROI = ((Clicks × Conversion Rate × Average Order Value) − Ad Spend) ÷ Ad Spend × 100",
+      note: "Work the chain left to right: budget becomes clicks, clicks become conversions, conversions become revenue, and revenue is compared against cost. ROAS is the same chain without the subtraction: revenue ÷ ad spend."
+    },
+    { type: "text", content: "Take a $10,000 Google Ads month. At a $1.20 average CPC, that budget buys roughly 8,333 clicks. At a 2.5% conversion rate, about 208 of those clicks become orders. At a $75 average order value, the campaign earns $15,625 of revenue. That is the revenue side of the equation." },
+    { type: "text", content: "Now bring in the cost. Subtract the $10,000 of ad spend from the $15,625 of revenue, divide the result by the spend, and multiply by 100: ($15,625 − $10,000) ÷ $10,000 = 0.5625, or a 56.25% PPC ROI. Every media dollar returned $1.56 of revenue, and $0.56 of that is profit before anything else is counted." },
+    { type: "heading", content: "Simple PPC ROI vs Fully-Loaded PPC ROI" },
+    { type: "text", content: "Advertising is not free to run. The account manager charges a fee, creative takes production time, and reporting tools cost money. Simple PPC ROI counts only the media spend against revenue. Fully-loaded PPC ROI pushes management fees, creative production, and tooling into the cost side so the result reflects what the campaign truly costs the business." },
+    { type: "text", content: "The two numbers answer different questions. Simple PPC ROI benchmarks the channel itself, which is useful for deciding where next month's budget goes. Fully-loaded PPC ROI benchmarks the business decision, which is the number to carry into pricing, planning, and leadership reporting. Quoting the simple figure as ROI is how campaigns quietly stop being profitable." },
+    {
+      type: "warning",
+      title: "Don't Forget the Costs Most Teams Leave Out",
+      content: "Most teams report media-only ROI and quietly leave out management fees, creative production, and tool subscriptions. On a $10,000-a-month account, a $1,000 management retainer plus $500 of creative work adds $1,500 to the cost base, which is 15% on top of the investment. Run the worked example above with those costs included and the 56.25% simple PPC ROI falls to 35.87% fully-loaded. Still healthy, but the gap is real money, and fully-loaded is the number finance will reconcile to."
+    },
+    {
+      type: "formula",
+      label: "Fully-Loaded PPC ROI Formula",
+      formula: "Fully-Loaded PPC ROI = (Revenue − (Ad Spend + Management Fees + Creative Costs)) ÷ (Ad Spend + Management Fees + Creative Costs) × 100",
+      note: "The formula is identical to simple PPC ROI; only the denominator changes. Add every cost the campaign incurs and the ROI that remains is the one you can re-invest with confidence."
+    },
+    { type: "heading", content: "PPC ROI Benchmarks by Channel" },
+    { type: "text", content: "Returns differ by channel because conversion rate and average order value are not evenly distributed across them. High-intent search clicks convert at roughly 2-5%, feed-based social converts at 1-3%, and display clicks convert below 1%. The table below is a directional reference for ecommerce, not a target. Your margin is what decides whether a given ROI is good or bad for your business." },
+    {
+      type: "benchmark",
+      caption: "PPC ROI and ROAS benchmarks by channel (ecommerce, September 2026). Directional ranges drawn from platform and agency benchmark reporting; your cost structure sets the real target.",
+      headers: ["Channel", "Typical PPC ROI", "Typical ROAS", "Conversion-rate context"],
+      rows: [
+        ["Google Search", "150-400%", "2.5-5x", "2-5% on high-intent queries"],
+        ["Microsoft Ads (Bing)", "100-300%", "2-4x", "2-3%, cheaper clicks than Google"],
+        ["Meta (Facebook / Instagram)", "50-200%", "1.5-3x", "1-3%, lower on cold audiences"],
+        ["TikTok", "30-150%", "1-2.5x", "1-3%, creative-led volume"],
+        ["Display", "0-100%", "0.5-1.5x", "Under 1%, awareness-driven"],
+        ["LinkedIn (B2B)", "100-300%", "2-4x", "0.5-2%, higher AOV per lead"]
+      ]
+    },
+    {
+      type: "realityCheck",
+      title: "Reality Check",
+      content: "A 4x ROAS headline does not prove a campaign is profitable. ROAS compares revenue to media spend alone, so a campaign can show 1.56x ROAS and a negative fully-loaded ROI at the same time once fees, creative, and product costs appear. Treat platform ROAS as a media-efficiency signal and verify profitability with PPC ROI before scaling."
+    },
+    { type: "heading", content: "How to Improve PPC ROI" },
+    { type: "text", content: "Improving PPC ROI is a compounding game on three levers. Conversion rate is the highest-leverage one: moving from 2% to 3% at the same CPC adds 50% more revenue. The second lever is CPC, because tighter targeting and stronger ad relevance raise your quality score and lower cost per click. The third is average order value, which lifts revenue without spending a single extra click." },
+    {
+      type: "proTip",
+      title: "Pro Tip: Set a Break-Even CPC Ceiling",
+      content: "Your break-even CPC is average order value × conversion rate. With a $75 AOV and a 2.5% conversion rate you can pay up to $1.88 per click and still cover media; above that ceiling every sale loses money. Set bids and relevance targets against that number, not against whatever competitor CPCs you see in the auction."
+    },
+    { type: "text", content: "Apply the levers in order: fix the landing page and offer first so the clicks you already pay for convert better, then attack CPC, then raise AOV with bundles and minimums. Broadening the account while the funnel leaks multiplies waste, not profit." },
+    {
+      type: "decisionFramework",
+      title: "What Your PPC ROI Means",
+      options: [
+        { condition: "Simple ROI is positive but fully-loaded ROI is negative", recommendation: "Media works but fees, creative, or product costs eat the return. Cut management costs or lift AOV before scaling." },
+        { condition: "ROI is positive but below 100%", recommendation: "Covers media with little left over. Optimize conversion rate and CPC before adding budget." },
+        { condition: "ROI sits between 100% and 250% and is climbing over 14 days", recommendation: "A healthy, improving campaign. Scale gradually and reinvest in top creatives." },
+        { condition: "ROI is negative for 30+ days", recommendation: "The segment or channel is structurally loss-making. Pause it, fix the funnel, and re-test small." },
+        { condition: "The campaign is under roughly 7 days of data or still learning", recommendation: "Wait for statistical significance. Early PPC numbers are noise, not verdicts." }
+      ]
+    },
+    { type: "heading", content: "PPC ROI Review Checklist" },
+    {
+      type: "practicalChecklist",
+      title: "Before You Scale PPC, Verify",
+      items: [
+        "Count ad spend, management fees, and creative production into the cost basis",
+        "Reconcile platform-reported conversions with your analytics tool",
+        "Confirm the attribution window matches your reporting period",
+        "Compare ROI against the same period last week or month with identical definitions",
+        "Check break-even CPC against average order value and conversion rate",
+        "Verify the campaign has cleared the platform learning phase"
+      ]
+    },
+    { type: "heading", content: "PPC ROI in Action: Fixing a Scaling Mistake" },
+    {
+      type: "caseStudy",
+      company: "Keystone Outfitters (DTC outdoor-gear brand)",
+      situation: "A DTC outdoor-gear brand scaled a Google campaign from $3,000 to $10,000 a month after early results looked strong, then watched profit margins slip into the campaign.",
+      numbers: "Simple PPC ROI 80% | Fully-loaded PPC ROI 28% | ROAS 1.8x",
+      decision: "The team rebuilt the calculation with a $1,000 management retainer and $500 of creative added to the denominator, then split revenue into new-customer and retargeting segments. They cut broad match, sped up the landing page, and raised conversion rate from 1.8% to 2.4%.",
+      outcome: "Over eight weeks, fully-loaded PPC ROI climbed from 28% to 96% at the same $10,000 spend. Simple ROI rose to 138% and ROAS to 2.4x, and the growth was now profitable.",
+      lesson: "Media-only ROI flatters flawed funnels. Push every cost into the metric and the campaigns that deserve scale are the ones that stay healthy."
+    },
+    {
+      type: "relatedMetrics",
+      items: [
+        { name: "PPC ROI Calculator", description: "Model simple and fully-loaded PPC ROI, ROAS, clicks, conversions, and revenue from budget, CPC, conversion rate, and AOV.", to: "/calculator/ppc-roi-calculator" },
+        { name: "ROAS Calculator", description: "Compute return on ad spend and break-even ROAS based on your profit margins.", to: "/calculator/roas-calculator" },
+        { name: "Conversion Rate Calculator", description: "Measure the share of clicks or visitors that turn into customers.", to: "/calculator/conversion-rate-calculator" },
+        { name: "CPC Calculator", description: "Work out cost per click, clicks, or spend for your paid search campaigns.", to: "/calculator/cpc-calculator" }
+      ]
+    },
+    {
+      type: "cta",
+      slug: "ppc-roi-calculator",
+      title: "PPC ROI Calculator",
+      description: "Model any paid search plan from budget, CPC, conversion rate, and AOV, and get simple PPC ROI, fully-loaded PPC ROI, ROAS, and the full clicks-to-revenue chain in seconds, free."
+    },
+    {
+      type: "methodology",
+      title: "Methodology & Sources",
+      approach: "PPC ROI is derived from the standard clicks-to-revenue chain (spend ÷ CPC = clicks, clicks × conversion rate = conversions, conversions × average order value = revenue) and expressed as a percentage of cost. Simple ROI uses media spend as the denominator; fully-loaded ROI adds management fees and creative production. Channel ranges come from platform and agency benchmark reporting and are directional rather than targets.",
+      source: "Google Ads Help, Meta Business Help Center, HubSpot marketing research, widely published PPC benchmark studies",
+      date: "September 2026"
+    },
+    {
+      type: "officialSources",
+      sources: [
+        { name: "Google Ads Help", url: "https://support.google.com/google-ads" },
+        { name: "Meta Business Help Center", url: "https://www.facebook.com/business/help" },
+        { name: "HubSpot Marketing Statistics", url: "https://www.hubspot.com/marketing-statistics" }
+      ]
+    },
+    { type: "heading", content: "Master PPC ROI Before You Scale" },
+    { type: "text", content: "PPC ROI turns a platform dashboard into a business decision. Calculate the full clicks-to-revenue chain, report the fully-loaded number to leadership, benchmark against your own trends rather than magazine averages, and use ROAS only as the media-efficiency signal it is. The campaigns that deserve scale are the ones that stay profitable after every cost is counted, not just the ones with the best-looking ROAS." },
+    { type: "text", content: "Ready to model your own numbers? Use the PPC ROI Calculator to see simple and fully-loaded ROI, ROAS, and the clicks-to-revenue breakdown in seconds, then pair it with the ROAS vs ROI: What's the Difference? guide to keep the two metrics straight in your reporting." }
+  ]
+};
+
+const realArticles = [article10, article1, article2, article3, article4, article5, article6, article7, article8, article9, article11, article12, article13, article14, article15, article16, article17, article18, article19, article20, article21, article22];
 
 const generatedPlaceholders = Array.from({ length: 100 }, (_, index) => {
   const topic = topics[index % topics.length];

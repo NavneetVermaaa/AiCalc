@@ -31,7 +31,7 @@ export const calcProse = {
   "whatIsIt": "The ROAS Calculator measures Return On Ad Spend by dividing campaign revenue by ad spend. ROAS is the primary success metric for paid advertising campaigns across Google, Meta, LinkedIn, and other platforms. It tells you how many dollars you earn for every dollar spent on ads.",
   "howItWorks": "Enter the total revenue attributed to your advertising campaign. Enter the total spend on that campaign including ad platform costs, creative production, and management fees. The calculator divides revenue by spend to show your ROAS as a multiplier.",
   "stepByStep": "Pull your attributed campaign revenue from your analytics platform, ensuring proper conversion tracking is in place. Total all costs including ad platform fees, creative production, and agency or tool costs. Divide revenue by total cost to get your ROAS. Most ecommerce businesses target a 4:1 ROAS.",
-  "realWorldExample": "A DTC brand spends $30,000 on Meta Ads in a month and generates $120,000 in attributed revenue. Their ROAS is 4.0x meaning every dollar spent returns four dollars. If their target ROAS is 3.5x, the campaign is profitable.",
+  "realWorldExample": "A DTC brand spends $30,000 on Meta Ads in a month and generates $120,000 in attributed revenue. Their ROAS is 4.0x meaning every dollar spent returns four dollars. If their target ROAS is 3.5x, the campaign is profitable. A 4x ROAS means different things at different margins: a brand with 30% contribution margin needs roughly 3.3x just to break even, while a 50% margin business reaches break-even at 2x and is solidly green at 4x. Compute your break-even ROAS as 1 divided by your contribution margin, then evaluate every campaign against that number rather than a blanket 4x target, because a 4x ROAS at 20% gross margin is quietly losing money on every order.",
   "whenToUse": [
   "Weekly and monthly campaign performance reviews",
   "Comparing performance across ad platforms and audiences",
@@ -224,7 +224,7 @@ export const calcProse = {
   "whatIsIt": "The CPC Calculator computes your Cost Per Click by dividing total ad spend by the number of clicks received. CPC is a core metric for paid search and paid social campaigns, helping advertisers evaluate bid strategy, audience targeting, and creative performance.",
   "howItWorks": "Enter your total ad spend for the campaign or period. Enter the total number of clicks your ads received. The calculator divides spend by clicks to produce your average cost per click. Lower CPC indicates more efficient ad targeting and higher relevance scores.",
   "stepByStep": "Total your ad platform costs including bids, management fees, and any third-party tools. Count the total clicks from your campaign dashboard. Divide spend by clicks to find your average CPC. Benchmark against industry averages for your vertical to assess competitiveness.",
-  "realWorldExample": "A Google Ads campaign spends $10,000 and generates 8,500 clicks. The average CPC is $1.18. If the industry average for their vertical is $2.50, the campaign is outperforming on cost efficiency, leaving room to scale budget.",
+  "realWorldExample": "A Google Ads campaign spends $10,000 and generates 8,500 clicks. The average CPC is $1.18. If the industry average for their vertical is $2.50, the campaign is outperforming on cost efficiency, leaving room to scale budget. A cheap click is only cheap if it converts: a $0.40 CPC on low-intent display traffic that converts at 0.5% produces an $80 cost per acquisition, while a $3.00 CPC on high-intent search that converts at 5% lands at $60 per acquisition. CPC is a cost signal, not a value signal, so the only safe way to compare two campaigns is cost per acquisition or ROAS, never the headline click price in isolation.",
   "whenToUse": [
   "Evaluating bid strategy performance across campaigns",
   "Comparing CPC across ad platforms for budget allocation decisions",
@@ -416,7 +416,7 @@ export const calcProse = {
   "whatIsIt": "The CPM Calculator computes Cost Per Mille (thousand impressions) by dividing ad spend by impressions and multiplying by 1,000. CPM is the standard pricing model for brand awareness campaigns across display, video, and social media advertising.",
   "howItWorks": "Enter your total campaign spend and the total number of impressions served. The calculator divides spend by impressions and multiplies by 1,000 to find your cost per thousand impressions. Lower CPM means more efficient reach for your brand awareness budget.",
   "stepByStep": "Pull total ad spend from your campaign manager including platform fees and creative costs. Record total impressions served across all placements. Divide spend by impressions and multiply by 1,000. Compare your CPM against industry benchmarks for your format and audience.",
-  "realWorldExample": "A brand awareness campaign runs with $15,000 in spend and delivers 1,800,000 impressions. The CPM is $8.33. If the benchmark for their industry is $12 CPM, the campaign is delivering impressions efficiently.",
+  "realWorldExample": "A brand awareness campaign runs with $15,000 in spend and delivers 1,800,000 impressions. The CPM is $8.33. If the benchmark for their industry is $12 CPM, the campaign is delivering impressions efficiently. Served impressions are not the same as seen impressions: if only 60% of those 1,800,000 placements were viewable, the effective cost per 1,000 viewable impressions is $13.89, no longer a bargain. This is why programmatic buyers negotiate on viewable CPM (vCPM) with a viewability threshold, usually 70% or higher, and why an ultra-low $2 CPM from suspicious inventory can quietly erase the savings through bot traffic and ads that never render visibly.",
   "whenToUse": [
   "Planning brand awareness campaign budgets",
   "Comparing impression costs across publishers and platforms",
@@ -608,7 +608,7 @@ export const calcProse = {
   "whatIsIt": "The Conversion Rate Calculator measures the percentage of visitors who complete a desired action. It divides conversions by total visitors and multiplies by 100. Conversion rate is the most important optimization metric for landing pages, ecommerce stores, and signup funnels.",
   "howItWorks": "Enter the number of conversions completed in your measurement period. Enter the total number of visitors during that same period. The calculator divides conversions by visitors and expresses the result as a percentage. A higher percentage indicates more effective conversion optimization.",
   "stepByStep": "Define your conversion event a purchase, signup, download, or lead form submission. Track total conversions and total unique visitors during the same period. Divide conversions by visitors and multiply by 100. Use this metric to benchmark landing page and funnel performance.",
-  "realWorldExample": "An ecommerce site receives 14,000 visitors in a month and records 420 purchases. The conversion rate is 3.0%. If the industry average is 2.5%, the site is performing above benchmark. Improving the rate to 3.5% would yield 490 purchases from the same traffic.",
+  "realWorldExample": "An ecommerce site receives 14,000 visitors in a month and records 420 purchases. The conversion rate is 3.0%. If the industry average is 2.5%, the site is performing above benchmark. Improving the rate to 3.5% would yield 490 purchases from the same traffic. Tiny samples produce misleading rates, 20 purchases from 150 visitors looks like a stellar 13.3%, but that number swings wildly with a couple of extra sales and is meaningless for decisions. Use a traffic-weighted view instead: only start to trust the rate once you have at least 1,000 visitors and ideally 100 or more conversions, and always segment by channel, since a 3% blended rate often hides a 6% paid search rate and a 1% social rate underneath.",
   "whenToUse": [
   "Evaluating landing page and website performance",
   "A/B testing copy, layout, and CTAs for conversion optimization",
@@ -814,7 +814,7 @@ export const calcProse = {
   "whatIsIt": "The CTR Calculator measures your click-through rate by dividing total ad clicks by total impressions. CTR is one of the most important quality indicators in paid advertising. It tells you how compelling your ad creative, copy, and targeting are to your audience. A higher CTR generally leads to better Quality Scores on Google Ads and lower costs per click.",
   "howItWorks": "You enter the total number of clicks your ad or campaign received and the total number of impressions served. The calculator divides clicks by impressions and multiplies by 100 to express the result as a percentage. The percentage tells you how often people who see your ad end up clicking on it.",
   "stepByStep": "Pull your click and impression data from Google Ads, Meta Ads Manager, LinkedIn Campaign Manager, or your analytics platform. Enter the total clicks for the period you are analyzing. Enter the total impressions served during that same period. The calculator returns your CTR percentage. Compare your result against industry benchmarks to assess ad relevance and audience targeting effectiveness.",
-  "realWorldExample": "A Google Ads campaign receives 2,500 clicks from 100,000 impressions. The CTR is 2.5%. For search ads, the average CTR across industries is approximately 3-5%. A 2.5% display or social CTR would be strong. Compare your CTR against your specific channel and industry benchmarks for an accurate performance assessment.",
+  "realWorldExample": "A Google Ads campaign receives 2,500 clicks from 100,000 impressions. The CTR is 2.5%. For search ads, the average CTR across industries is approximately 3-5%. A 2.5% display or social CTR would be strong. Compare your CTR against your specific channel and industry benchmarks for an accurate performance assessment. A CTR jump is only diagnostic when the denominator is comparable: a display campaign at 0.8% CTR and a shopping campaign at 8% CTR are not comparable on the same scale because shopping ads show more aggregated competitive listings. Likewise a headline creative that earns a 10% CTR but lands on a slow popup page still fails if it converts at 0.5%, while a 2% CTR page converting at 5% outperforms it; CTR optimizes the click, conversion rate optimizes the win.",
   "whenToUse": [
   "Reviewing ad creative performance after launching new campaigns",
   "Comparing CTR across different ad platforms and audience segments",
@@ -1020,7 +1020,7 @@ export const calcProse = {
   "whatIsIt": "The CPA Calculator computes your Cost Per Acquisition by dividing total advertising spend by the number of conversions generated. CPA is a core performance metric for direct response campaigns across search, social, and display. It tells you exactly how much each customer or lead costs, enabling profitability analysis and budget optimization at the campaign level.",
   "howItWorks": "Enter the total amount spent on your advertising campaign including platform costs, creative production, and management fees. Enter the number of conversions attributed to that campaign. The calculator divides total spend by total conversions to produce your average cost per acquisition. A lower CPA indicates more efficient conversion of ad spend into customers.",
   "stepByStep": "Total every dollar spent on the campaign including ad platform bids, creative assets, landing page costs, and any agency fees. Count the conversions attributed to the campaign within your chosen attribution window. Divide total spend by total conversions to find your CPA. Compare this number against your customer lifetime value to determine if your acquisition costs are sustainable.",
-  "realWorldExample": "A Facebook lead generation campaign spends $5,000 and generates 150 conversions. The CPA is $33.33 per conversion. If each customer generates $120 in lifetime value, the acquisition cost is healthy at less than 30% of LTV. A CPA above $60 would mean the campaign is spending more than half the customer's lifetime value to acquire them.",
+  "realWorldExample": "A Facebook lead generation campaign spends $5,000 and generates 150 conversions. The CPA is $33.33 per conversion. If each customer generates $120 in lifetime value, the acquisition cost is healthy at less than 30% of LTV. A CPA above $60 would mean the campaign is spending more than half the customer's lifetime value to acquire them. CPA measured on leads rather than customers is only useful once you know the lead-to-customer rate: a webinar campaign producing 400 leads at $6.25 each looks far cheaper than the $50 CPA of a direct-sales campaign, but if only 5% of those leads convert to paying customers, the effective customer CPA is $125, worse than the direct channel. Convert lead-based spend to customer-based CPA before comparing channels.",
   "whenToUse": [
   "Evaluating the profitability of individual campaigns across channels",
   "Setting target CPAs for automated bidding strategies in Google Ads",
@@ -1221,7 +1221,7 @@ export const calcProse = {
   "whatIsIt": "The CPL Calculator measures your Cost Per Lead by dividing total marketing spend by the number of leads generated. CPL is a fundamental metric for B2B marketers, content marketers, and any business that relies on lead generation. It helps you evaluate the efficiency of your lead sources and optimize budget allocation across channels that feed your sales pipeline.",
   "howItWorks": "Enter your total marketing spend including ad costs, content production, landing page tools, and distribution. Enter the number of leads generated during the same period. The calculator divides spend by leads to produce your average cost per lead. Tracking CPL by channel reveals which sources deliver the most cost-effective leads for your sales team.",
   "stepByStep": "Sum all marketing costs for the period including paid ads, content creation, email marketing tools, landing page software, and contractor fees. Count all qualified leads generated from those activities. Divide total spend by total leads to calculate your average CPL. Segment by channel to identify which sources deliver the lowest CPL and highest lead quality.",
-  "realWorldExample": "A B2B SaaS company spends $8,000 on LinkedIn ads, content syndication, and webinars in a month, generating 200 leads. The CPL is $40. If 20% of leads convert to customers with an average LTV of $2,000, the $40 CPL is highly efficient. A CPL above $100 would signal the need to optimize targeting or try different lead generation channels.",
+  "realWorldExample": "A B2B SaaS company spends $8,000 on LinkedIn ads, content syndication, and webinars in a month, generating 200 leads. The CPL is $40. If 20% of leads convert to customers with an average LTV of $2,000, the $40 CPL is highly efficient. A CPL above $100 would signal the need to optimize targeting or try different lead generation channels. The cheapest lead is not always the best one: a paid-search campaign at $25 per lead may cost half as much as a content-download campaign at $50 per lead, yet convert at 4% versus 12% to sales, producing a real customer acquisition cost of $625 versus $417. Compare leads by sales-qualified status rather than raw form fills, especially when the sales team has limited follow-up capacity.",
   "whenToUse": [
   "Evaluating the efficiency of different lead generation channels and campaigns",
   "Setting target CPLs for paid social, search, and content marketing initiatives",
@@ -1422,7 +1422,7 @@ export const calcProse = {
   "whatIsIt": "The Cost Per Install Calculator measures the average cost of acquiring a single app install through mobile advertising campaigns. CPI is the primary success metric for mobile user acquisition (UA) teams on iOS and Android. It helps app marketers evaluate ad network performance, optimize creative sets, and manage campaign budgets against install volume targets.",
   "howItWorks": "Enter your total campaign cost including ad platform spend, creative production, and any UA tool or agency fees. Enter the number of installs attributed to the campaign within your chosen attribution window. The calculator divides total cost by total installs to produce your average CPI. Lower CPI indicates more efficient install generation, though post-install engagement metrics also matter for true UA success.",
   "stepByStep": "Sum all costs associated with your UA campaign including ad network spend, video creative production, attribution tool costs, and any managed service fees. Count the installs attributed to the campaign from your MMP (Adjust, Branch, AppsFlyer). Divide total cost by total installs to find your CPI. Compare against your target CPI and industry benchmarks for your app category.",
-  "realWorldExample": "A mobile game runs a UA campaign spending $10,000 across TikTok and Meta, generating 2,500 installs. The CPI is $4.00. If the average player generates $6.00 in in-app purchases within 30 days, the campaign is profitable with a 1.5x short-term ROAS. A CPI above $8 would make it difficult to achieve positive returns given the average player value.",
+  "realWorldExample": "A mobile game runs a UA campaign spending $10,000 across TikTok and Meta, generating 2,500 installs. The CPI is $4.00. If the average player generates $6.00 in in-app purchases within 30 days, the campaign is profitable with a 1.5x short-term ROAS. A CPI above $8 would make it difficult to achieve positive returns given the average player value. Blended CPI hides the mix that produced it: spending $5,000 on iOS at $6.00 CPI and $5,000 on Android at $2.50 CPI yields 2,833 installs and a blended $3.53, even though neither platform performed at that rate. iOS runs 30-60% more expensive but its users typically pay more, so evaluate CPI per platform and per geo against each segment's LTV, then reallocate budget where the ratio of LTV to CPI is healthiest.",
   "whenToUse": [
   "Evaluating the efficiency of user acquisition campaigns across ad networks",
   "Comparing CPI across different creative formats and audience segments",
@@ -1623,7 +1623,7 @@ export const calcProse = {
   "whatIsIt": "The Marketing ROI Calculator measures the return generated from marketing activities relative to their cost. Marketing ROI, also called ROMI, is the definitive metric for evaluating whether your marketing spend is delivering positive financial results. It accounts for both the revenue generated and the full cost of the marketing effort, giving you a percentage that reflects true campaign profitability.",
   "howItWorks": "Enter the total revenue attributed to your marketing activities and the total cost of those activities including ad spend, creative production, tools, and team costs. The calculator subtracts marketing cost from revenue to find net profit, divides by cost, and multiplies by 100 to express the result as a percentage. A positive ROI means your marketing generated more revenue than it cost.",
   "stepByStep": "Collect the revenue directly attributable to your marketing campaigns from your analytics or CRM platform. Total all costs including ad platform fees, creative production, marketing tools, agency fees, and any allocated team costs. Subtract costs from revenue, divide by costs, and multiply by 100. Use this percentage to compare the efficiency of different campaigns, channels, and time periods.",
-  "realWorldExample": "An ecommerce brand runs a holiday campaign generating $50,000 in revenue with $12,000 in total marketing costs. The marketing ROI is 316.67%, meaning every dollar spent returned $3.17 in profit after costs. A campaign with a marketing ROI below 100% is generating less profit than the cost required to run it, signaling a need for optimization or reallocation.",
+  "realWorldExample": "An ecommerce brand runs a holiday campaign generating $50,000 in revenue with $12,000 in total marketing costs. The marketing ROI is 316.67%, meaning every dollar spent returned $3.17 in profit after costs. A campaign with a marketing ROI below 100% is generating less profit than the cost required to run it, signaling a need for optimization or reallocation. A losing number is still a business decision: a campaign returning $22,000 on $25,000 invested shows -12% ROI, and the useful question is not just whether to cut it but how much of that revenue is incremental, since cutting a -12% campaign that also carried 30% of overall revenue growth could cost more in lost contribution than it saves in spend. Judge ROI against the incremental lift the marketing produced, not against the last-touch revenue alone.",
   "whenToUse": [
   "Evaluating overall marketing program effectiveness for quarterly business reviews",
   "Comparing ROI across different channels to inform budget allocation decisions",
@@ -1769,6 +1769,10 @@ export const calcProse = {
 ],
   "relatedGuides": [
   {
+    "slug": "ppc-roi-calculator-guide",
+    "title": "PPC ROI Calculator: How to Calculate Return on Investment from Paid Search"
+  },
+  {
     "slug": "roas-vs-roi-guide",
     "title": "ROAS vs ROI: What's the Difference?"
   },
@@ -1826,7 +1830,7 @@ export const calcProse = {
   "whatIsIt": "The Email Open Rate Calculator measures the percentage of delivered emails that were opened by recipients. Open rate is one of the most closely watched email marketing metrics because it reflects subject line effectiveness, sender reputation, and audience engagement. A healthy open rate indicates that your subscribers recognize your brand and find your subject lines compelling enough to open.",
   "howItWorks": "Enter the total number of emails that were successfully delivered to recipients' inboxes excluding bounces. Enter the number of those emails that were opened including both unique opens and total opens depending on your reporting preference. The calculator divides opens by delivered emails and multiplies by 100 to express the result as a percentage of your list that engaged with your subject line.",
   "stepByStep": "Pull your email campaign report from your ESP like Mailchimp, Klaviyo, or HubSpot. Note the total delivered count which excludes hard and soft bounces. Record the unique opens count for the most conservative measurement. Divide opens by delivered and multiply by 100. Compare your open rate against industry benchmarks for your sector to assess email health and subject line performance.",
-  "realWorldExample": "A weekly newsletter sends to 50,000 subscribers with 8,500 recorded opens. The open rate is 17%. The average open rate across industries is approximately 20-25%, so this campaign is slightly below benchmark. Improving the subject line through A/B testing and segmenting the list to improve relevance could help raise the open rate toward 22-24%.",
+  "realWorldExample": "A weekly newsletter sends to 50,000 subscribers with 8,500 recorded opens. The open rate is 17%. The average open rate across industries is approximately 20-25%, so this campaign is slightly below benchmark. Improving the subject line through A/B testing and segmenting the list to improve relevance could help raise the open rate toward 22-24%. Open rates today are inflated by Apple Mail Privacy Protection, which auto-opens messages and can roughly double measured opens on Apple devices; two campaigns with identical real engagement can report 19% and 34% purely because of subscriber device mix. Fix your denominator as sent versus delivered, report it consistently, and lean on click rate, click-to-open, and replies as the genuine interest signals.",
   "whenToUse": [
   "Evaluating subject line performance after each email campaign send",
   "Monitoring sender reputation and deliverability health over time",
@@ -2027,7 +2031,7 @@ export const calcProse = {
   "whatIsIt": "The Email Click Rate Calculator measures the percentage of delivered emails that received at least one click. Click rate is a stronger engagement signal than open rate because it requires active interest rather than passive viewing. It reflects how compelling your email content, offers, and calls-to-action are to subscribers who have already opened the message.",
   "howItWorks": "Enter the total number of delivered emails excluding bounces and the total number of unique clicks your email received. The calculator divides clicks by delivered emails and multiplies by 100. The result tells you what percentage of your list was motivated enough by your content to click through to your website, landing page, or offer.",
   "stepByStep": "Access your email campaign report in your email service provider dashboard. Record the total number of emails that were successfully delivered. Count the unique clicks, which counts each recipient only once regardless of how many links they clicked. Divide unique clicks by delivered emails and multiply by 100. Monitor this metric alongside open rate to understand both subject line and content effectiveness.",
-  "realWorldExample": "A product launch email delivers to 50,000 subscribers and receives 1,200 unique clicks. The click rate is 2.4%. If the open rate was 17%, the click-to-open rate is approximately 14%, meaning 14% of people who opened the email also clicked. A click rate above 3% is considered strong for most ecommerce and B2B email campaigns.",
+  "realWorldExample": "A product launch email delivers to 50,000 subscribers and receives 1,200 unique clicks. The click rate is 2.4%. If the open rate was 17%, the click-to-open rate is approximately 14%, meaning 14% of people who opened the email also clicked. A click rate above 3% is considered strong for most ecommerce and B2B email campaigns. Click rate is the product of two earlier decisions: whether people open, and whether they then click. An email with a 12% open rate and a 3% click rate has a 25% click-to-open ratio, which is strong, while a punchy-subject version with 20% opens but only 2% clicks shows the content failing to follow through. Tracking click-to-open isolates content quality from subject-line quality, and counting unique clicks rather than total clicks stops one curious subscriber's multi-link clicking from distorting the rate.",
   "whenToUse": [
   "Evaluating the effectiveness of email content, offers, and call-to-action placement",
   "Comparing engagement across different email types like newsletters, promotions, and transactional emails",
@@ -2228,7 +2232,7 @@ export const calcProse = {
   "whatIsIt": "The Bounce Rate Calculator measures the percentage of website sessions where a visitor left after viewing only one page without triggering any other interactions. Bounce rate is a critical user engagement metric that helps marketers evaluate landing page relevance, content quality, page load speed, and overall site usability. A high bounce rate often signals a disconnect between the visitor's expectation and the page experience.",
   "howItWorks": "Enter the number of sessions that included only a single pageview with no additional interactions like clicks, form fills, or scrolls. Enter the total number of sessions during the same period. The calculator divides single-page sessions by total sessions and multiplies by 100 to express the result as a percentage of sessions that bounced.",
   "stepByStep": "Open your analytics platform such as Google Analytics 4 or Plausible and navigate to the engagement or behavior section. Identify the bounce rate metric for your desired page or segment. Alternatively, export single-page session count and total session count for a specific page or date range. Divide single-page sessions by total sessions and multiply by 100. Segment by traffic source to identify which channels drive the most engaged visitors.",
-  "realWorldExample": "A blog post receives 20,000 sessions in a month with 3,500 sessions being single-page visits with no interaction. The bounce rate is 17.5%. For content pages, a bounce rate under 40% is generally good, while 17.5% indicates highly relevant content that keeps visitors engaged. A product page with a bounce rate above 60% may need better copy, faster load times, or clearer calls to action.",
+  "realWorldExample": "A blog post receives 20,000 sessions in a month with 3,500 sessions being single-page visits with no interaction. The bounce rate is 17.5%. For content pages, a bounce rate under 40% is generally good, while 17.5% indicates highly relevant content that keeps visitors engaged. A product page with a bounce rate above 60% may need better copy, faster load times, or clearer calls to action. Context changes the verdict: a tutorial page at 75% bounce can still be successful if readers got their answer and left satisfied, while a checkout page bouncing at 75% is a performance emergency. Modern tools complicate the definition further, GA4 counts a session as engaged at 10+ seconds or one conversion even with a single page, which is why the same traffic can show very different bounce rates in GA4 versus Universal Analytics.",
   "whenToUse": [
   "Evaluating landing page relevance and content quality for specific pages",
   "Comparing bounce rates across different traffic sources and marketing channels",
@@ -2434,7 +2438,7 @@ export const calcProse = {
   "whatIsIt": "The Engagement Rate Calculator measures the percentage of people who interacted with your content after seeing it on social media. Engagement rate combines likes, comments, shares, saves, and clicks relative to reach or impressions. It is the most meaningful social media metric because it indicates how compelling and relevant your content is to your audience, transcending vanity metrics like follower count.",
   "howItWorks": "Enter the total number of engagements your post or campaign received including likes, comments, shares, saves, and link clicks. Enter the total reach the number of unique users who saw your content. The calculator divides engagements by reach and multiplies by 100. A higher percentage indicates content that resonates strongly with your audience and generates conversation and action.",
   "stepByStep": "Access your social media analytics dashboard for the platform you are analyzing Instagram, TikTok, LinkedIn, Facebook, or X. Note the total engagements for the post or period. Record the total reach for that same content. Divide engagements by reach and multiply by 100. Benchmark your result against your historical average and industry standards to gauge content performance.",
-  "realWorldExample": "An Instagram post reaches 300,000 users and receives 15,000 total engagements including likes, comments, shares, and saves. The engagement rate is 5%. For Instagram, an engagement rate above 3% is considered strong, while below 1% suggests the content is not resonating. This 5% rate indicates highly engaging content that the algorithm is likely to favor in feed distribution.",
+  "realWorldExample": "An Instagram post reaches 300,000 users and receives 15,000 total engagements including likes, comments, shares, and saves. The engagement rate is 5%. For Instagram, an engagement rate above 3% is considered strong, while below 1% suggests the content is not resonating. This 5% rate indicates highly engaging content that the algorithm is likely to favor in feed distribution. The denominator changes the number more than the content does: the same post might be served 600,000 impressions because core followers saw it twice, which drops the impressions-based rate to 2.5% and makes it look mediocre. Follower-based math does the opposite and inflates small accounts. Decide on one denominator, reach for most comparisons, and never compare a reach-based rate against a follower-based one without converting both.",
   "whenToUse": [
   "Evaluating content performance across different social media platforms",
   "Comparing engagement rates between content formats like video, image, and carousel",
@@ -2635,7 +2639,7 @@ export const calcProse = {
   "whatIsIt": "The Marketing Efficiency Ratio Calculator measures the ratio of total marketing revenue to total marketing spend. MER, sometimes called blended ROAS, provides a holistic view of marketing performance by including all channels, campaigns, and costs in a single number. Unlike channel-specific ROAS, MER captures cross-channel effects, brand halo, and the full funnel impact of your marketing activities.",
   "howItWorks": "Enter your total revenue attributed to marketing across all channels and campaigns including direct, assisted, and brand impact. Enter your total marketing spend including ad platforms, creative production, tools, agency fees, content marketing costs, and team salaries. The calculator divides total revenue by total spend to show how many dollars you generate for every dollar spent on marketing.",
   "stepByStep": "Total your marketing-attributed revenue from your analytics and CRM platforms using your preferred attribution model. Sum all marketing costs including paid media, creative production, marketing tools and software, agency and consulting fees, content creation and distribution, and allocated team costs. Divide total revenue by total spend. A MER above 3.0 is generally healthy for most businesses, but benchmarks vary by industry and margin structure.",
-  "realWorldExample": "A DTC brand generates $100,000 in total marketing-attributed revenue while spending $25,000 across all marketing activities including Meta ads, Google Ads, influencer partnerships, email marketing tools, and a content team. Their MER is 4.0x meaning every dollar spent on marketing returns four dollars in revenue. If their target MER is 3.5x, the overall marketing program is performing above expectations.",
+  "realWorldExample": "A DTC brand generates $100,000 in total marketing-attributed revenue while spending $25,000 across all marketing activities including Meta ads, Google Ads, influencer partnerships, email marketing tools, and a content team. Their MER is 4.0x meaning every dollar spent on marketing returns four dollars in revenue. If their target MER is 3.5x, the overall marketing program is performing above expectations. MER equalizes channels, which is its weakness as well as its strength: a brand shifting spend from always-on paid search to a new awareness campaign will see MER dip even when the new spend is working, because brand lift lands later and in channels MER cannot see. Compare MER trends over rolling quarters and pair the number with channel-level ROAS and new-customer share, since a rising MER alongside falling new-customer count usually means you are over-serving a shrinking base of existing buyers.",
   "whenToUse": [
   "Quarterly marketing performance reviews with executive leadership",
   "Evaluating overall marketing efficiency across all channels combined",
@@ -2791,5 +2795,315 @@ export const calcProse = {
     "title": "SaaS Benchmarks 2026: CAC, LTV, Churn & Growth Metrics by Stage"
   }
 ],
+  },
+  "ppc-roi-calculator": {
+  "faqs": [
+  {
+    "question": "What is the difference between PPC ROI and ROAS?",
+    "answer": "ROAS (Return on Ad Spend) divides revenue by ad spend and answers a media-efficiency question: how many dollars of revenue does each dollar of media buy? PPC ROI subtracts the spend and expresses the return as a percentage of investment, which makes it a profitability question. ROAS ignores fees, creative, and other costs; PPC ROI can include them."
+  },
+  {
+    "question": "What is a good PPC ROI?",
+    "answer": "Anything above 0% means you generated more revenue than the ad spend itself. In practice, healthy PPC programs run at 100% to 250% ROI once media is counted, and closer to 30% to 150% once management fees and creative production are included. Your target should be set by your margin and fully-loaded cost, not a universal number."
+  },
+  {
+    "question": "Should I include management fees and creative costs in PPC ROI?",
+    "answer": "Yes, if you want a real profitability number. Many marketers report ROI or ROAS using media spend only, which can look twice as good as the truth once agency fees, tool subscriptions, and creative production are added. The fully-loaded result is the one to use for budget decisions and leadership reporting."
+  },
+  {
+    "question": "Why does my fully-loaded PPC ROI differ from the ad platform's number?",
+    "answer": "Ad platforms report revenue relative to media spend only, with their own attribution window. Your fully-loaded number adds management fees, creative costs, and often a different attribution view. Differences are normal; large gaps usually mean either tracking mismatches or a genuinely thin margin."
+  },
+  {
+    "question": "Can PPC ROI be negative?",
+    "answer": "Yes. Unlike ROAS, which bottoms out at zero because revenue is collected relative to spend, PPC ROI is negative whenever revenue is below total cost. A negative fully-loaded ROI with a positive-looking ROAS is the classic sign that costs beyond media are being ignored."
+  },
+  {
+    "question": "What is a good conversion rate for paid search?",
+    "answer": "Benchmarks vary, but a 2-5% conversion rate is typical for Google Search, 1-3% for Meta and TikTok, and under 1% for display. Compare against your own channel trends rather than chasing a single number."
+  },
+  {
+    "question": "How do I calculate break-even CPC?",
+    "answer": "Divide your average order value by (1 / conversion rate). For example, with a $75 average order value and a 2.5% conversion rate, you generate about $1.88 in revenue per click, so any CPC above $1.88 loses money before other costs."
+  },
+  {
+    "question": "How can I improve PPC ROI?",
+    "answer": "The highest-leverage levers are conversion rate, average order value, and CPC. Raising conversion rate from 2% to 3% adds 50% to revenue at the same spend. Reducing CPC through better Quality Score and tighter targeting, plus raising AOV with minimums or bundles, improve ROI faster than cutting budget."
+  }
+],
+  "keywords": [
+  "ppc roi",
+  "ppc roi calculator",
+  "how to calculate ppc roi",
+  "ppc roi formula",
+  "pay per click roi",
+  "ppc return on investment",
+  "ppc benchmark",
+  "google ads roi",
+  "ppc roas",
+  "paid search roi",
+  "fully loaded ppc roi",
+  "ppc profitability"
+],
+  "results": [
+  {
+    "key": "simpleRoi",
+    "label": "Simple PPC ROI",
+    "unit": "%"
+  },
+  {
+    "key": "fullyLoadedRoi",
+    "label": "Fully-loaded PPC ROI",
+    "unit": "%"
+  },
+  {
+    "key": "roas",
+    "label": "ROAS",
+    "unit": "x"
+  },
+  {
+    "key": "clicks",
+    "label": "Clicks",
+    "unit": ""
+  },
+  {
+    "key": "conversions",
+    "label": "Conversions",
+    "unit": ""
+  },
+  {
+    "key": "revenue",
+    "label": "Revenue",
+    "unit": "$"
+  }
+],
+  "whatIsIt": "The PPC ROI Calculator estimates the return on investment of a pay-per-click campaign from ad spend, cost per click, conversion rate, and average order value. It walks the full clicks-to-revenue chain and reports two results: a simple PPC ROI based on media spend only, and a fully-loaded PPC ROI that also includes management or agency fees and creative production. ROAS is shown alongside so you can compare the media view with the profitability view.",
+  "howItWorks": "The calculator converts budget into clicks using CPC, applies your conversion rate to get conversions, and multiplies by average order value to get revenue. It then computes simple PPC ROI (revenue minus ad spend, divided by ad spend), fully-loaded PPC ROI (same, but against ad spend plus fees and creative), and ROAS (revenue divided by ad spend).",
+  "stepByStep": "Enter your campaign budget, CPC, conversion rate, and average order value. Add agency or management fees and creative production cost if you want the fully-loaded result. The calculator derives clicks, conversions, and revenue on the way to PPC ROI and ROAS. Compare the simple and fully-loaded numbers to see how much of your return non-media costs consume.",
+  "realWorldExample": "A DTC brand spends $10,000 at $1.20 per click, converts at 2.5%, and earns $75 per sale on 208 conversions, producing $15,625 in revenue. Simple PPC ROI is 56% and ROAS is 1.56x. After a $1,000 management fee and $500 in creative, fully-loaded PPC ROI drops to 36% on $11,500 of total cost.",
+  "whenToUse": [
+  "Planning paid search budgets from CPC, conversion, and AOV assumptions",
+  "Evaluating campaign profitability for weekly or monthly performance reviews",
+  "Comparing simple vs fully-loaded returns before scaling spend",
+  "Setting break-even CPC targets for new or expanded campaigns"
+],
+  "benefits": [
+  "Shows the whole clicks-to-revenue chain instead of a single number",
+  "Reveals how much agency fees and creative production consume from the return",
+  "Pairs PPC ROI with ROAS so both the media view and the profit view are visible"
+],
+  "commonMistakes": [
+  "Including only media spend in the ROI denominator and ignoring fees and creative",
+  "Judging ROI too early, before the learning phase and attribution window settle",
+  "Comparing ROI across channels that use different attribution models and windows"
+],
+  "formulaSteps": [
+  "Clicks = ad spend / CPC: $10,000 / $1.20 = 8,333 clicks.",
+  "Conversions = clicks x conversion rate: 8,333 x 2.5% = 208 conversions.",
+  "Revenue = conversions x average order value: 208 x $75 = $15,625.",
+  "Simple PPC ROI = (revenue - ad spend) / ad spend x 100 = ($15,625 - $10,000) / $10,000 = 56.25%.",
+  "Fully-loaded cost = ad spend + agency fees + creative = $11,500; ROI = ($15,625 - $11,500) / $11,500 = 35.87%.",
+  "ROAS = revenue / ad spend = 1.56x."
+],
+  "formulaVariables": [
+  {
+    "name": "Ad spend / campaign budget",
+    "meaning": "Money spent on media placement in the period."
+  },
+  {
+    "name": "Cost per click (CPC)",
+    "meaning": "Average price paid per click."
+  },
+  {
+    "name": "Conversion rate (%)",
+    "meaning": "Share of clicks that convert to a sale or goal."
+  },
+  {
+    "name": "Average order value",
+    "meaning": "Average revenue per converted order."
+  },
+  {
+    "name": "Management / agency fees",
+    "meaning": "Optional; fees paid to manage the account."
+  },
+  {
+    "name": "Creative production cost",
+    "meaning": "Optional; cost of creating ad copy, images, and video."
+  },
+  {
+    "name": "Clicks / Conversions / Revenue",
+    "meaning": "Derived chain that connects spend and CPC to sales revenue."
+  },
+  {
+    "name": "PPC ROI / ROAS",
+    "meaning": "The result: ROI as a percentage of cost, ROAS as a revenue multiplier."
+  }
+],
+  "workedExample": {
+  "scenario": "Keystone Outfitters, a DTC outdoor-gear brand, plans a Google Ads month with a $10,000 budget at a $1.20 CPC. It expects a 2.5% conversion rate on a $75 average order value, and pays $1,000 in management fees plus $500 in creative production.",
+  "inputs": [
+    {
+      "name": "budget",
+      "label": "Ad spend / campaign budget",
+      "value": 10000
+    },
+    {
+      "name": "cpc",
+      "label": "Cost per click (CPC)",
+      "value": 1.2
+    },
+    {
+      "name": "conversionRate",
+      "label": "Conversion rate (%)",
+      "value": 2.5
+    },
+    {
+      "name": "avgOrderValue",
+      "label": "Average order value",
+      "value": 75
+    },
+    {
+      "name": "agencyFees",
+      "label": "Management / agency fees",
+      "value": 1000
+    },
+    {
+      "name": "creativeCost",
+      "label": "Creative production cost",
+      "value": 500
+    }
+  ],
+  "steps": [
+    "Clicks: $10,000 / $1.20 = 8,333.",
+    "Conversions: 8,333 x 2.5% = 208.",
+    "Revenue: 208 x $75 = $15,625.",
+    "Simple PPC ROI: ($15,625 - $10,000) / $10,000 = 56.25%.",
+    "Fully-loaded PPC ROI: ($15,625 - $11,500) / $11,500 = 35.87%.",
+    "ROAS: $15,625 / $10,000 = 1.56x."
+  ],
+  "result": "Keystone Outfitters' campaign earns a 56% simple PPC ROI and 1.56x ROAS, but only a 36% fully-loaded PPC ROI once fees and creative are counted."
+},
+  "interpretation": {
+  "title": "How to read your result",
+  "levels": [
+    {
+      "label": "Losing money",
+      "range": "Below 0%",
+      "meaning": "Revenue is below total cost; every dollar invested returns less than it costs.",
+      "recommendation": "Pause the worst segments, rework targeting and creative, and fix the landing page conversion rate before spending more."
+    },
+    {
+      "label": "Break-even to thin",
+      "range": "0-100%",
+      "meaning": "Media is covered but there is little left after fees, creative, and product costs.",
+      "recommendation": "Push conversion rate and average order value, and watch the fully-loaded number — a great simple ROI can hide a thin real one."
+    },
+    {
+      "label": "Healthy",
+      "range": "100-250%",
+      "meaning": "A solid profitable zone for most ecommerce PPC programs after typical costs.",
+      "recommendation": "Scale winning campaigns gradually and reinvest into top creatives and audiences."
+    },
+    {
+      "label": "Excellent",
+      "range": "250% and above",
+      "meaning": "Strong efficiency that often signals under-spend on a proven winner.",
+      "recommendation": "Increase budget, expand to lookalike and retargeting audiences, and test new placements."
+    }
+  ]
+},
+  "benchmarks": {
+  "caption": "Directional PPC ROI and ROAS by channel for ecommerce (September 2026). ROI assumes media spend only and varies heavily with your margin, AOV, and conversion rate — treat as a starting reference, not a target.",
+  "headers": [
+    "Channel",
+    "Typical PPC ROI",
+    "Typical ROAS",
+    "Conversion-rate context"
+  ],
+  "rows": [
+    [
+      "Google Search",
+      "150-400%",
+      "2.5-5x",
+      "2-5% on high-intent queries"
+    ],
+    [
+      "Microsoft Ads (Bing)",
+      "100-300%",
+      "2-4x",
+      "2-3%, cheaper clicks than Google"
+    ],
+    [
+      "Meta (Facebook / Instagram)",
+      "50-200%",
+      "1.5-3x",
+      "1-3%, lower on cold audiences"
+    ],
+    [
+      "TikTok",
+      "30-150%",
+      "1-2.5x",
+      "1-3%, creative-led volume"
+    ],
+    [
+      "Display",
+      "0-100%",
+      "0.5-1.5x",
+      "Under 1%, awareness-driven"
+    ],
+    [
+      "LinkedIn (B2B)",
+      "100-300%",
+      "2-4x",
+      "0.5-2%, higher AOV per lead"
+    ]
+  ]
+},
+  "practicalTips": [
+  "Track PPC ROI with the same cost definitions and attribution window every period or the trend is meaningless.",
+  "Run the fully-loaded version of your numbers before leadership reports; media-only ROI flatters most campaigns.",
+  "Set break-even CPC from your AOV and conversion rate, then let Quality Score work down from there.",
+  "Raise average order value with minimums or bundles — it improves ROI without a single extra click.",
+  "Judge ROI on a 7-14 day trend, not a single day; daily PPC data is noisy.",
+  "Reconcile platform-reported revenue with your analytics tool before trusting either number."
+],
+  "methodology": {
+  "approach": "Converts budget and CPC into clicks, applies conversion rate and average order value to derive revenue, then returns simple PPC ROI (spend only) and fully-loaded PPC ROI (spend plus management fees and creative production). ROAS is reported against spend only.",
+  "rounding": "Percentages and ROAS are rounded to 2 decimal places.",
+  "units": "Currency in USD; conversion rate as a percentage.",
+  "exclusions": "Does not account for product costs, taxes, or overhead, and relies on your conversion tracking and attribution setup.",
+  "limitations": "Benchmarks are directional and vary by vertical, margin, and traffic quality. Fully-loaded ROI depends entirely on which costs you classify as campaign costs.",
+  "source": "Google Ads Help, Meta Business Help Center, and widely published PPC benchmark studies.",
+  "date": "September 2026"
+},
+  "references": [
+  {
+    "name": "Google Ads Help",
+    "url": "https://support.google.com/google-ads"
+  },
+  {
+    "name": "Meta Business Help Center",
+    "url": "https://www.facebook.com/business/help"
+  },
+  {
+    "name": "HubSpot Marketing Statistics",
+    "url": "https://www.hubspot.com/marketing-statistics"
+  }
+],
+  "relatedGuides": [
+  {
+    "slug": "ppc-roi-calculator-guide",
+    "title": "PPC ROI Calculator: How to Calculate Return on Investment from Paid Search"
+  },
+  {
+    "slug": "roas-vs-roi-guide",
+    "title": "ROAS vs ROI: What's the Difference?"
+  },
+  {
+    "slug": "customer-acquisition-cost-guide",
+    "title": "What Is Customer Acquisition Cost (CAC)? Complete Guide for Startups"
+  }
+],
+  "disclaimer": "Informational only, not financial advice. PPC ROI depends on your tracking quality, attribution model, and cost definitions; verify critical numbers with your finance team before scaling spend.",
   }
 };

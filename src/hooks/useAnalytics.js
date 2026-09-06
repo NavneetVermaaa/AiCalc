@@ -1,6 +1,13 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
+// Safe GA4 event sender — no-ops until the gtag queue exists (initialized in
+// production by useAnalytics below, so local dev stays analytics-free).
+export function trackEvent(name, params = {}) {
+  if (typeof window === "undefined" || !window.gtag) return;
+  window.gtag("event", name, params);
+}
+
 export default function useAnalytics() {
   const { pathname, search } = useLocation();
 

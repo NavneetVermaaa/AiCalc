@@ -1,6 +1,7 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Copy, RotateCcw, Share2 } from "lucide-react";
 import { formatValue } from "../utils/format.js";
+import { trackEvent } from "../hooks/useAnalytics.js";
 
 const displayValue = (value, unit) => {
   if (!Number.isFinite(value)) return { display: "-", exact: "-", compacted: false };
@@ -42,9 +43,30 @@ export default function CalculatorTool({ calculator }) {
   const [copied, setCopied] = useState(false);
   const [shared, setShared] = useState(false);
   const [announcement, setAnnouncement] = useState("");
+  const lastViewedRef = useRef(null);
+
+  useEffect(() => {
+    // Deferred one tick: child effects run before the parent layout's
+    // useAnalytics initializes window.gtag on first paint.
+    const timer = setTimeout(() => {
+      if (lastViewedRef.current === calculator.slug) return;
+      lastViewedRef.current = calculator.slug;
+      trackEvent("calculator_view", {
+        calculator_name: calculator.slug,
+        calculator_category: calculator.category,
+        page_path: window.location.pathname,
+      });
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [calculator]);
 
   const isReady = useMemo(
-    () => calculator.fields.every((field) => values[field.name] !== "" && Number.isFinite(Number(values[field.name]))),
+    () =>
+      calculator.fields.every(
+        (field) =>
+          field.optional ||
+          (values[field.name] !== "" && Number.isFinite(Number(values[field.name])))
+      ),
     [calculator.fields, values]
   );
 
@@ -58,11 +80,26 @@ export default function CalculatorTool({ calculator }) {
     return calculator.compute(numeric);
   }, [calculator, exampleResult, isReady, values]);
 
-  const handleChange = useCallback((name, raw, max) => {
+  // Fire once per settled complete-input state — the timeout resets on every
+  // keystroke so a multi-digit entry produces a single calculation event.
+  useEffect(() => {
+    if (!isReady) return undefined;
+    const timer = setTimeout(() => {
+      trackEvent("calculator_calculate", {
+        calculator_name: calculator.slug,
+        calculator_category: calculator.category,
+      });
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, [calculator, isReady, values]);
+
+  const handleChange = useCallback((name, raw, max, optional) => {
     const cleaned = sanitizeInput(raw, max);
     setValues((current) => ({ ...current, [name]: cleaned }));
     setTouched((current) => ({ ...current, [name]: true }));
-    if (cleaned === "") {
+    if (optional) {
+      setErrors((current) => ({ ...current, [name]: null }));
+    } else if (cleaned === "") {
       setErrors((current) => ({ ...current, [name]: "This field is required" }));
     } else if (isNaN(Number(cleaned))) {
       setErrors((current) => ({ ...current, [name]: "Must be a valid number" }));
@@ -78,7 +115,11 @@ export default function CalculatorTool({ calculator }) {
     setCopied(false);
     setShared(false);
     setAnnouncement("Calculator inputs cleared.");
-  }, []);
+    trackEvent("calculator_reset", {
+      calculator_name: calculator.slug,
+      calculator_category: calculator.category,
+    });
+  }, [calculator]);
 
   const handleCopy = async () => {
     let text;
@@ -92,6 +133,10 @@ export default function CalculatorTool({ calculator }) {
       setCopied(true);
       setAnnouncement("Calculator result copied to clipboard.");
       setTimeout(() => setCopied(false), 2000);
+      trackEvent("calculator_copy", {
+        calculator_name: calculator.slug,
+        calculator_category: calculator.category,
+      });
     } catch {
       setAnnouncement("Result could not be copied.");
     }
@@ -105,6 +150,11 @@ export default function CalculatorTool({ calculator }) {
         setShared(true);
         setAnnouncement("Calculator shared.");
         setTimeout(() => setShared(false), 2000);
+        trackEvent("calculator_share", {
+          calculator_name: calculator.slug,
+          calculator_category: calculator.category,
+          method: "native",
+        });
       } catch {
         setAnnouncement("Share canceled.");
       }
@@ -114,6 +164,11 @@ export default function CalculatorTool({ calculator }) {
         setShared(true);
         setAnnouncement("Calculator link copied to clipboard.");
         setTimeout(() => setShared(false), 2000);
+        trackEvent("calculator_share", {
+          calculator_name: calculator.slug,
+          calculator_category: calculator.category,
+          method: "clipboard",
+        });
       } catch {
         setAnnouncement("Calculator link could not be copied.");
       }
@@ -138,7 +193,10 @@ export default function CalculatorTool({ calculator }) {
           {calculator.fields.map((field) => (
             <div key={field.name}>
               <label htmlFor={field.name} className="grid gap-2 text-sm font-semibold text-slate-200">
-                {field.label}
+                <span>
+                  {field.label}
+                  {field.optional && <span className="ml-2 text-xs font-normal text-slate-500">(optional)</span>}
+                </span>
               </label>
               <input
                 id={field.name}
@@ -151,7 +209,7 @@ export default function CalculatorTool({ calculator }) {
                 aria-invalid={!!(touched[field.name] && errors[field.name])}
                 aria-describedby={touched[field.name] && errors[field.name] ? `${field.name}-error` : undefined}
                 onKeyDown={blockNegativeKeys}
-                onChange={(event) => handleChange(field.name, event.target.value, field.max)}
+                onChange={(event) => handleChange(field.name, event.target.value, field.max, field.optional)}
               />
               {touched[field.name] && errors[field.name] && (
                 <p id={`${field.name}-error`} className="mt-1 text-xs text-red-300" role="alert">

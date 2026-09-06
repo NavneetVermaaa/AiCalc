@@ -15,7 +15,7 @@ export const categories = [
     id: "marketing",
     title: "Marketing Calculators",
     metaTitle: "Marketing ROI & Campaign Calculators — Free",
-    description: "Free marketing ROI calculators for ROAS, CPC, CPM, CPA, conversion rate, CTR, email metrics, and marketing efficiency to help growth teams optimise campaign performance."
+    description: "Free marketing ROI calculators for PPC ROI, ROAS, CPC, CPM, CPA, conversion rate, CTR, email metrics, and marketing efficiency to help growth teams optimise campaign performance."
   },
   {
     id: "finance",

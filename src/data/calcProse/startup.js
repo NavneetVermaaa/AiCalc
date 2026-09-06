@@ -36,7 +36,7 @@ export const calcProse = {
   "whatIsIt": "The Revenue Growth Rate Calculator shows how quickly a startup's revenue is increasing or decreasing over a defined period. It converts the change between two revenue periods into a percentage so you can compare performance across quarters or years.",
   "howItWorks": "Enter the prior period's revenue and the current period's revenue. The calculator subtracts the older value from the newer value, divides by the older value, and multiplies by 100 to express the result as a percentage.",
   "stepByStep": "Pull the previous and current revenue figures from your bookkeeping or analytics records. Subtract the prior revenue from the current revenue to find the absolute change. Divide that difference by the previous revenue and multiply by 100 for the growth rate.",
-  "realWorldExample": "A startup that earned $100,000 last period and $125,000 this period has a revenue growth rate of 25%. That means revenue increased by one-quarter over the comparison period.",
+  "realWorldExample": "A startup that earned $100,000 last period and $125,000 this period has a revenue growth rate of 25%. That means revenue increased by one-quarter over the comparison period. The same percentage on a different base is a different story: growing from $5,000 to $10,000 is also 100% growth, and reading that as momentum can sink a pitch deck, since the absolute change is only $5,000 and a churn of one small customer would erase it. Always read the rate next to the absolute dollar change, and prefer year-over-year comparisons for anything over $1M in ARR so seasonality does not make one quarter look heroic.",
   "whenToUse": [
   "Reviewing monthly or quarterly growth trends",
   "Comparing performance across different growth periods",
@@ -230,7 +230,7 @@ export const calcProse = {
   "whatIsIt": "The Gross Margin Calculator measures how much of each dollar of revenue remains after direct costs are paid. It is a core startup metric for pricing, product economics, and profitability analysis.",
   "howItWorks": "Enter your total revenue and cost of goods sold. The calculator subtracts COGS from revenue, then divides by revenue to show the margin percentage.",
   "stepByStep": "Collect total revenue from sales or subscriptions. Add all direct costs required to deliver the product or service. Subtract COGS from revenue and divide by revenue to get the gross margin percentage.",
-  "realWorldExample": "A business generating $500,000 in revenue with $200,000 in COGS has a gross margin of 60%. That means 60% of revenue remains after direct production costs.",
+  "realWorldExample": "A business generating $500,000 in revenue with $200,000 in COGS has a gross margin of 60%. That means 60% of revenue remains after direct production costs. Margin is fragile under discounting: a product with a 75% gross margin that gets quoted at 20% off drops to roughly 69% on those deals, and if a quarter of sales go out discounted, the blended margin drifts lower with each renewal. A 75% margin also means different things by model: software margins fund R&D budgets while a delivery service at 35% struggles to cover sales overhead, so always benchmark within your own cost structure and track margin by product line to catch erosion before it becomes a pricing problem.",
   "whenToUse": [
   "Reviewing pricing and unit economics",
   "Comparing product lines or customer segments",
@@ -429,7 +429,7 @@ export const calcProse = {
   "whatIsIt": "The Net Profit Margin Calculator shows what percentage of revenue remains after all operating costs, taxes, and expenses are paid. It is one of the clearest indicators of a startup's overall profitability.",
   "howItWorks": "Enter total revenue and net profit. The calculator divides net profit by revenue and multiplies by 100 to produce a percentage.",
   "stepByStep": "Gather your total revenue and net profit figures from your income statement. Divide net profit by revenue. Multiply the result by 100 to express margin as a percentage.",
-  "realWorldExample": "If a startup brings in $800,000 in revenue and retains $160,000 as net profit, its net profit margin is 20%. That means 20 cents of every revenue dollar becomes profit.",
+  "realWorldExample": "If a startup brings in $800,000 in revenue and retains $160,000 as net profit, its net profit margin is 20%. That means 20 cents of every revenue dollar becomes profit. Margins only make sense relative to business model: a grocery chain earning 20% net margin would be exceptional, while a software company earning 20% signals either young age or heavy reinvestment, since mature SaaS commonly reaches 25-30%. The same margin that looks like sports-car performance for one industry reads as a warning for another, so always benchmark against businesses with similar cost structures rather than a universal target.",
   "whenToUse": [
   "Assessing overall profitability",
   "Comparing financial performance across periods",
@@ -628,7 +628,7 @@ export const calcProse = {
   "whatIsIt": "The Churn Rate Calculator shows the percentage of customers a business loses during a period, such as monthly or annually. It is essential for subscription businesses because retention directly drives growth and unit economics.",
   "howItWorks": "Enter the number of customers you had at the start of the period and how many customers you lost during that period. The calculator turns that relationship into a percentage.",
   "stepByStep": "Identify the customer count at the start of the reporting period. Count the customers lost over that period. Divide customers lost by the starting count and multiply by 100 to get the churn rate.",
-  "realWorldExample": "A SaaS company starts the month with 1,000 customers and loses 55 during the month. Its monthly churn rate is 5.5%, meaning about 5.5% of the customer base was lost during that month.",
+  "realWorldExample": "A SaaS company starts the month with 1,000 customers and loses 55 during the month. Its monthly churn rate is 5.5%, meaning about 5.5% of the customer base was lost during that month. Logo churn hides how much revenue actually left: losing 50 small customers at $20 per month plus one $2,000 account removes $3,000 in MRR, which is a 2.4% revenue loss on a $125,000 base even though logo churn looks like an ordinary month. Track both numbers in parallel, and weight churn by revenue (or by ARPA) so a single large account leaving does not slip past while the headline churn rate stays low.",
   "whenToUse": [
   "Tracking retention health monthly",
   "Reviewing product onboarding and support issues",
@@ -827,7 +827,7 @@ export const calcProse = {
   "whatIsIt": "The MRR Calculator estimates recurring monthly revenue by multiplying your customer count by the average monthly subscription value. It is one of the most important metrics for recurring-revenue businesses.",
   "howItWorks": "Enter the number of customers and the average monthly subscription price. The calculator multiplies them to estimate your monthly recurring revenue.",
   "stepByStep": "Count the customers included in the period. Determine the average monthly subscription amount per customer. Multiply the two numbers to estimate MRR.",
-  "realWorldExample": "A SaaS company with 250 customers paying an average of $49 per month has $12,250 in monthly recurring revenue. That figure represents recurring revenue expected each month.",
+  "realWorldExample": "A SaaS company with 250 customers paying an average of $49 per month has $12,250 in monthly recurring revenue. That figure represents recurring revenue expected each month. The same total can hide very different businesses: another company might carry 1,000 accounts at $29 per month plus a handful of enterprise contracts to reach the same $12,250. The first is a volume business exposed to churn across 250 small accounts, while the second concentrates revenue in a few large contracts that make the base steadier but riskier if one client leaves. Always split MRR into new, expansion, contraction, and churned components before judging the number, because the average alone cannot tell you whether the base is compounding or quietly eroding.",
   "whenToUse": [
   "Forecasting monthly revenue",
   "Reviewing SaaS growth trends",
@@ -842,7 +842,8 @@ export const calcProse = {
   "commonMistakes": [
   "Mixing one-time fees into recurring revenue",
   "Ignoring discounts or plan differences",
-  "Using average annual contract value instead of monthly subscription value"
+  "Using average annual contract value instead of monthly subscription value",
+  "Counting trial and paused accounts as paying customers even though they contribute no MRR"
 ],
   "formulaSteps": [
   "Start with the number of active paying customers.",
@@ -912,6 +913,36 @@ export const calcProse = {
       "meaning": "Above $1.2M ARR, the range where startups attract serious institutional attention.",
       "recommendation": "Protect the base with strong customer success while pushing new and expansion revenue."
     }
+  ]
+},
+  "benchmarks": {
+  "caption": "Typical MRR ranges by funding stage, using net MRR (new plus expansion minus churn and contraction).",
+  "headers": [
+    "Stage",
+    "Typical",
+    "Strong"
+  ],
+  "rows": [
+    [
+      "Pre-traction",
+      "Under $10,000",
+      "Under $5,000"
+    ],
+    [
+      "Validated product",
+      "$10,000-50,000",
+      "$25,000+"
+    ],
+    [
+      "Scaling",
+      "$50,000-100,000",
+      "$75,000+"
+    ],
+    [
+      "Growth stage",
+      "$100,000+",
+      "$150,000+"
+    ]
   ]
 },
   "practicalTips": [
@@ -996,7 +1027,7 @@ export const calcProse = {
   "whatIsIt": "The ARR Calculator multiplies monthly recurring revenue by 12 to estimate annual recurring revenue. It is a key SaaS metric for understanding the annualized value of recurring subscriptions.",
   "howItWorks": "Enter your monthly recurring revenue. The calculator multiplies that number by 12 to estimate your annual recurring revenue.",
   "stepByStep": "Take your monthly recurring revenue from the MRR metric. Multiply it by 12 to estimate annual recurring revenue. Use that number for planning, valuation, and annual budgeting.",
-  "realWorldExample": "A company with $12,250 in monthly recurring revenue has $147,000 in annual recurring revenue. That annualized number serves as a simplified forecast of recurring revenue over a year.",
+  "realWorldExample": "A company with $12,250 in monthly recurring revenue has $147,000 in annual recurring revenue. That annualized number serves as a simplified forecast of recurring revenue over a year. Contract-based SaaS diverges from this shortcut: a company with $10,000 in monthly run rate that just signed three annual enterprise contracts worth $60,000 each holds $180,000 in committed ARR this year, not the $120,000 a simple run rate implies. The run-rate view captures current momentum while the committed view captures signed value, and well-run SaaS companies report both so investors can see how much of ARR is already contracted versus still to be sold.",
   "whenToUse": [
   "Annual forecasting",
   "Investor conversations",
@@ -1011,7 +1042,8 @@ export const calcProse = {
   "commonMistakes": [
   "Using one-time revenue in the input",
   "Forgetting to use recurring revenue only",
-  "Comparing ARR to total revenue without adjusting for non-recurring income"
+  "Comparing ARR to total revenue without adjusting for non-recurring income",
+  "Annualizing a single peak month instead of a stable run rate, which inflates ARR when revenue is spiking"
 ],
   "formulaSteps": [
   "Start with your monthly recurring revenue (MRR).",
@@ -1072,6 +1104,36 @@ export const calcProse = {
       "meaning": "A serious recurring base where the company can pursue later-stage funding or an exit.",
       "recommendation": "Focus on net revenue retention, efficiency, and durable margins."
     }
+  ]
+},
+  "benchmarks": {
+  "caption": "Typical ARR ranges by stage. Cross $1M ARR is the milestone investors commonly call proven.",
+  "headers": [
+    "Stage",
+    "Typical",
+    "Strong"
+  ],
+  "rows": [
+    [
+      "Pre-traction",
+      "Under $100,000",
+      "Under $50,000"
+    ],
+    [
+      "Early revenue",
+      "$100,000-1M",
+      "$500,000+"
+    ],
+    [
+      "Proven (scaled revenue)",
+      "$1M-10M",
+      "$3M+"
+    ],
+    [
+      "Growth stage",
+      "$10M+",
+      "$20M+"
+    ]
   ]
 },
   "practicalTips": [
@@ -1151,7 +1213,7 @@ export const calcProse = {
   "whatIsIt": "The Burn Rate Calculator computes your startup's monthly net cash burn. It subtracts revenue from expenses to show how much cash you are consuming each month. This is the core metric every founder and investor tracks to understand runway and spending discipline.",
   "howItWorks": "Enter your total monthly operating expenses including salaries, rent, software, and marketing. Then enter your monthly recurring revenue. The calculator subtracts revenue from expenses. A positive result is your net burn the amount of cash you consume each month.",
   "stepByStep": "Gather all monthly operating costs from your accounting software or P&L statement. Sum your monthly revenue from all sources. Subtract revenue from expenses to find your net burn. Use this number with your cash balance to calculate runway.",
-  "realWorldExample": "A SaaS startup spends $85,000 per month on team salaries, cloud infrastructure, and marketing, but generates $22,000 in monthly recurring revenue. Their net burn is $63,000 per month, meaning they consume $63,000 more than they earn.",
+  "realWorldExample": "A SaaS startup spends $85,000 per month on team salaries, cloud infrastructure, and marketing, but generates $22,000 in monthly recurring revenue. Their net burn is $63,000 per month, meaning they consume $63,000 more than they earn. Gross burn tells a thinner story: total expenses alone read as $85,000 and hide the fact that revenue already covers part of the cash outflow. The picture flips entirely once revenue clears expenses, a startup spending $60,000 a month while collecting $70,000 has a negative net burn and is cash-flow positive, and treating it like a burning company would lead to the wrong hiring and fundraising decisions.",
   "whenToUse": [
   "Monthly financial reviews with the founding team",
   "Preparing burn-down projections for board meetings",
@@ -1345,7 +1407,7 @@ export const calcProse = {
   "whatIsIt": "The Runway Calculator estimates how many months your startup can continue operating before its cash balance reaches zero. It divides your current cash by your monthly net burn rate. Runway is the most closely watched metric by founders, investors, and lenders.",
   "howItWorks": "Enter your current cash balance from your bank and investment accounts. Enter your monthly net burn from the Burn Rate Calculator. The calculator divides cash by burn to produce the number of months until you run out. A runway of 12-18 months is considered healthy for most startups.",
   "stepByStep": "Pull your current cash balance from your primary operating account. Calculate or enter your monthly net burn. The calculator divides cash by burn. If your burn changes month to month, use an average of the last 3 months for the most accurate projection.",
-  "realWorldExample": "A startup with $750,000 in the bank and a $63,000 monthly net burn has approximately 11.9 months of runway. If they reduce burn to $50,000, runway extends to 15 months, buying more time to reach profitability or close the next funding round.",
+  "realWorldExample": "A startup with $750,000 in the bank and a $63,000 monthly net burn has approximately 11.9 months of runway. If they reduce burn to $50,000, runway extends to 15 months, buying more time to reach profitability or close the next funding round. Runway is rarely a straight line because expenses cluster: a month containing annual software licenses, a quarterly tax payment, or a one-time hardware purchase spikes burn dramatically while total cash is unchanged, so a single-month net burn can understate runway by months. Use the trailing 3-month average net burn, strip out non-recurring items, and re-run the calculator after every material cash event instead of trusting one static projection.",
   "whenToUse": [
   "Planning the timing of your next fundraising round",
   "Evaluating whether cost-cutting measures provide enough runway extension",
@@ -1539,7 +1601,7 @@ export const calcProse = {
   "whatIsIt": "The CAC Calculator computes your Customer Acquisition Cost the total sales and marketing spend divided by the number of new customers acquired. CAC is a foundational SaaS metric used alongside LTV to evaluate unit economics and growth efficiency.",
   "howItWorks": "Enter your total monthly spend on sales salaries, marketing ads, tools, and commissions. Enter the number of new customers acquired in the same period. The calculator divides spend by customers to produce your cost per acquisition.",
   "stepByStep": "Sum every dollar spent on acquisition including ad platforms, content production, sales team compensation, CRM tools, and pipeline generation. Count only new customers gained in that same period. Divide spend by customers to find your CAC. Track this monthly to spot trends.",
-  "realWorldExample": "A B2B SaaS company spends $40,000 per month on Google Ads, LinkedIn campaigns, a sales team, and content marketing, acquiring 120 new customers in that period. Their CAC is $333 per customer.",
+  "realWorldExample": "A B2B SaaS company spends $40,000 per month on Google Ads, LinkedIn campaigns, a sales team, and content marketing, acquiring 120 new customers in that period. Their CAC is $333 per customer. The number changes sharply depending on what gets counted: the same company spending $20,000 on media alone while the sales team salary, content work, tools, and agency fees add another $30,000 would report $333 if fully loaded but only $167 if it quoted media spend only. Decide once which cost definition you use and apply it consistently, because a CAC that omits salaries makes payback look twice as fast and quietly inflates unit economics in investor reporting.",
   "whenToUse": [
   "Monthly evaluation of sales and marketing efficiency",
   "Comparing controlled vs uncontrolled spend periods",
@@ -1738,7 +1800,7 @@ export const calcProse = {
   "whatIsIt": "The LTV Calculator estimates Customer Lifetime Value using average revenue per account, gross margin, and monthly churn rate. LTV represents the total profit a customer generates over their entire relationship with your business. It is the key counterpart to CAC for evaluating unit economics.",
   "howItWorks": "Enter your average monthly revenue per account, your gross margin percentage, and your monthly churn rate. The calculator multiplies ARPA by margin to get gross profit per customer, then divides by churn to project total lifetime value. A higher LTV relative to CAC indicates a healthy business model.",
   "stepByStep": "Calculate your average monthly revenue per customer from your subscription data. Determine gross margin by subtracting cost of goods sold from revenue and dividing by revenue. Find your monthly churn rate from cohort analysis. The formula uses these three inputs to estimate how much profit a typical customer generates.",
-  "realWorldExample": "A SaaS company with $180 ARPA, 82% gross margin, and 4% monthly churn has an LTV of $3,690. If their CAC is $333, the LTV to CAC ratio is 11:1, indicating very healthy unit economics.",
+  "realWorldExample": "A SaaS company with $180 ARPA, 82% gross margin, and 4% monthly churn has an LTV of $3,690. If their CAC is $333, the LTV to CAC ratio is 11:1, indicating very healthy unit economics. LTV is hypersensitive to churn because the formula divides by it: a customer contributing $12 in monthly gross profit is worth $600 at 2% monthly churn, $300 at 4%, and $150 at 8%, so a small drift in churn moves LTV as much as a major pricing change. Fix one churn definition, for example cancellations plus non-payment excluding downgrades, and apply it to every cohort before comparing LTV across products or teams.",
   "whenToUse": [
   "Assessing overall business health and unit economics",
   "Determining how much to spend on customer acquisition",
@@ -1942,7 +2004,7 @@ export const calcProse = {
   "whatIsIt": "The Break-Even Calculator determines how many units you must sell to cover all costs. It divides total fixed costs by the unit contribution margin (price minus variable cost). This is a fundamental business planning tool used in pricing strategy, fundraising, and operational planning.",
   "howItWorks": "Enter your fixed costs such as rent, salaries, and insurance. Enter your price per unit and variable cost per unit. The calculator subtracts variable cost from price to find your contribution margin per unit, then divides fixed costs by that margin to find the break-even point.",
   "stepByStep": "List all fixed costs that do not change with production volume. Determine your selling price per unit and the variable cost per unit. Subtract variable cost from price to get contribution margin. Divide fixed costs by contribution margin to find the number of units needed to break even.",
-  "realWorldExample": "A hardware startup has $50,000 in monthly fixed costs, sells each unit for $99, and spends $22 on variable costs per unit. They need to sell approximately 650 units per month to break even. Every unit beyond that is profit.",
+  "realWorldExample": "A hardware startup has $50,000 in monthly fixed costs, sells each unit for $99, and spends $22 on variable costs per unit. They need to sell approximately 650 units per month to break even. Every unit beyond that is profit. Break-even responds non-linearly to price because price sits in the denominator: discounting the same unit from $99 to $89 cuts contribution margin from $77 to $67 and lifts the break-even from about 650 to 746 units, a roughly 15% jump in required volume for the same profit outcome. Run the calculator across your real wholesale, discount, and annual-contract price points, because generous pricing can force a sales target the market cannot reach.",
   "whenToUse": [
   "Setting pricing strategy for a new product launch",
   "Planning production volume targets for manufacturing",
@@ -2039,6 +2101,31 @@ export const calcProse = {
     }
   ]
 },
+  "benchmarks": {
+  "caption": "Healthy break-even as a share of addressable market",
+  "headers": [
+    "Stage",
+    "Break-even vs market",
+    "Signal"
+  ],
+  "rows": [
+    [
+      "Pre-seed / seed",
+      "Under 25%",
+      "Achievable with a small sales team"
+    ],
+    [
+      "Series A / growth",
+      "25-50%",
+      "Requires real distribution investment"
+    ],
+    [
+      "Mature / late stage",
+      "Over 50%",
+      "Pricing or cost structure needs rework"
+    ]
+  ]
+},
   "practicalTips": [
   "Use monthly fixed costs, not annual, so break-even units line up with your monthly sales target.",
   "If you offer annual plans, convert them to monthly-equivalent revenue before comparing to break-even.",
@@ -2116,7 +2203,7 @@ export const calcProse = {
   "whatIsIt": "The Customer Retention Rate Calculator measures the percentage of customers a business keeps over a given period. It accounts for new customers acquired during the period and focuses on how many of the original customer base remained at the end. Retention rate is a critical health metric for subscription and recurring-revenue businesses.",
   "howItWorks": "Enter the number of customers at the start of the period, the number of new customers acquired during the period, and the total customers at the end of the period. The calculator subtracts new customers from the ending count to isolate retained customers, then divides by the starting count and multiplies by 100 to express retention as a percentage.",
   "stepByStep": "Record your customer count at the beginning of the measurement period. Track every new customer added during that period. Count total customers at the end of the period. Subtract new customers from the ending count to find retained customers. Divide retained customers by the starting count and multiply by 100 to get the retention rate.",
-  "realWorldExample": "A SaaS company starts the quarter with 1,000 customers, acquires 200 new customers, and ends with 1,050 customers. The retention rate is 85%, meaning 85% of the original customer base remained through the quarter. The 15% churn represents 150 customers lost during the period.",
+  "realWorldExample": "A SaaS company starts the quarter with 1,000 customers, acquires 200 new customers, and ends with 1,050 customers. The retention rate is 85%, meaning 85% of the original customer base remained through the quarter. The 15% churn represents 150 customers lost during the period. Retention also sets an upper bound even when acquisition is unknown: a company that ends a month at 900 customers after starting at 1,000 retains at most 90%, regardless of how many new customers it added. Where the metric hides information is win-backs, since a customer who cancels in February and returns in April is counted as retained in neither period cleanly; track re-started accounts on a separate win-back line instead of folding them into retention.",
   "whenToUse": [
   "Monthly or quarterly retention reviews with the management team",
   "Evaluating the impact of onboarding improvements on customer stickiness",
@@ -2319,7 +2406,7 @@ export const calcProse = {
   "whatIsIt": "The Customer Lifetime Calculator measures the average duration a customer remains with your business. Customer lifetime is a fundamental input for calculating Customer Lifetime Value and understanding how long it takes to recoup acquisition costs. Longer customer lifetimes generally indicate stronger product-market fit and higher long-term profitability.",
   "howItWorks": "Enter the average number of years a customer continues using your product or service. The calculator returns that number as the customer lifetime. This figure can be derived from historical cohort data or estimated based on your churn rate by taking the inverse of annual churn.",
   "stepByStep": "Review historical customer data to determine the average length of customer relationships. Segment by customer type if lifetimes vary significantly across cohorts. Enter the average lifespan in years. Use this number alongside ARPA and margin to calculate Customer Lifetime Value for your business.",
-  "realWorldExample": "A SaaS company finds that the average customer stays for 5 years before churning. This 5-year customer lifetime, combined with an ARPA of $180 per month and 82% gross margin, produces an LTV of $8,856. The 5-year benchmark helps the team set acquisition budget targets and evaluate long-term business health.",
+  "realWorldExample": "A SaaS company finds that the average customer stays for 5 years before churning. This 5-year customer lifetime, combined with an ARPA of $180 per month and 82% gross margin, produces an LTV of $8,856. The 5-year benchmark helps the team set acquisition budget targets and evaluate long-term business health. Lifetime can also be estimated before years of data exist: at 3% monthly churn, annual retention is about 69%, and taking the inverse implies a lifetime near 1.4 years, which lets a young company size LTV from a few months of cohorts. Lifetimes also differ by segment, since a 15-person SMB account may stay 4 years while a 3-year enterprise deployment runs to 6; model lifetime per cohort rather than relying on one company-wide average.",
   "whenToUse": [
   "Calculating Customer Lifetime Value for investor reporting",
   "Setting maximum allowable customer acquisition costs",
@@ -2475,7 +2562,7 @@ export const calcProse = {
   "whatIsIt": "The Payback Period Calculator measures how many months it takes for a customer to generate enough gross profit to cover their acquisition cost. It divides CAC by the monthly gross profit a customer generates. A shorter payback period means faster recovery of acquisition investments and healthier cash flow dynamics.",
   "howItWorks": "Enter the Customer Acquisition Cost representing total sales and marketing spend divided by new customers. Enter the monthly gross profit per customer calculated as average monthly revenue per customer minus the cost to serve them. The calculator divides CAC by monthly gross profit to show the months needed to recover the acquisition cost.",
   "stepByStep": "Calculate your blended or channel-specific CAC from your sales and marketing data. Determine the average monthly gross profit per customer by subtracting service and support costs from monthly revenue. Divide CAC by monthly gross profit to find the payback period. Shorter periods indicate more capital-efficient growth.",
-  "realWorldExample": "A SaaS company with a CAC of $333 and a monthly gross profit of $180 per customer has a payback period of 1.85 months. This means the company recovers its acquisition cost in less than 2 months, freeing up capital to reinvest in further growth. Payback under 12 months is generally considered healthy.",
+  "realWorldExample": "A SaaS company with a CAC of $333 and a monthly gross profit of $180 per customer has a payback period of 1.85 months. This means the company recovers its acquisition cost in less than 2 months, freeing up capital to reinvest in further growth. Payback under 12 months is generally considered healthy. Payback is undefined when a customer is unprofitable: if service and support exceed monthly revenue, gross profit per customer goes negative, the customer never pays back, and faster growth simply compounds the cash drain. Compute payback per plan and per acquisition channel as well, because blending a 2-month-payback product-led channel with a 14-month-payback enterprise channel yields a single average that describes neither.",
   "whenToUse": [
   "Evaluating the efficiency of sales and marketing spend",
   "Comparing unit economics across different customer segments",
@@ -2674,7 +2761,7 @@ export const calcProse = {
   "whatIsIt": "The Gross Profit Calculator shows the absolute dollar amount remaining after subtracting the direct costs of producing goods or delivering services. Unlike gross margin which expresses efficiency as a percentage, gross profit tells you the actual cash available to cover operating expenses and generate net profit. It is a core line item on every income statement.",
   "howItWorks": "Enter your total revenue from sales, subscriptions, or services. Enter your total cost of goods sold including materials, labor, hosting, and fulfillment. The calculator subtracts COGS from revenue to produce your gross profit in dollars. A positive gross profit means you are producing above cost, while a negative gross profit signals a fundamental pricing problem.",
   "stepByStep": "Pull your total revenue figure from your accounting system for the period. Identify all direct costs associated with delivering your product or service. Subtract total COGS from total revenue to find gross profit. Use this figure to calculate gross margin percentage and to understand how much revenue is available for operating expenses.",
-  "realWorldExample": "An ecommerce business generates $500,000 in revenue and incurs $200,000 in product costs, shipping, and fulfillment. Their gross profit is $300,000. This means $300,000 is available to cover marketing, salaries, rent, and other operating expenses before calculating net profit.",
+  "realWorldExample": "An ecommerce business generates $500,000 in revenue and incurs $200,000 in product costs, shipping, and fulfillment. Their gross profit is $300,000. This means $300,000 is available to cover marketing, salaries, rent, and other operating expenses before calculating net profit. Gross profit also decides whether growth is affordable. A hardware seller with a $50 product and $55 in direct costs loses $5 per unit, so doubling sales doubles the loss instead of funding overhead; a positive per-unit gross profit is the precondition for any channel expansion or headcount decision, because only revenue above direct cost pays for anything else.",
   "whenToUse": [
   "Preparing monthly or quarterly income statements",
   "Evaluating the financial impact of pricing changes",
@@ -2761,6 +2848,41 @@ export const calcProse = {
     }
   ]
 },
+  "benchmarks": {
+  "caption": "Gross margin by business model (rule of thumb)",
+  "headers": [
+    "Model",
+    "Typical",
+    "Healthy"
+  ],
+  "rows": [
+    [
+      "Product SaaS",
+      "60-80%",
+      "80%+"
+    ],
+    [
+      "Marketplace (take rate)",
+      "50-70%",
+      "70%+"
+    ],
+    [
+      "Retail / ecommerce",
+      "20-40%",
+      "45%+"
+    ],
+    [
+      "Hardware / manufacturing",
+      "30-45%",
+      "50%+"
+    ],
+    [
+      "Agency / services",
+      "30-55%",
+      "60%+"
+    ]
+  ]
+},
   "practicalTips": [
   "Keep COGS limited to direct, variable delivery costs and push everything else into operating expenses for clean comparisons.",
   "For SaaS, include cloud hosting, CDN, payment processing fees, and support staff directly tied to serving customers.",
@@ -2837,7 +2959,7 @@ export const calcProse = {
   "whatIsIt": "The EBITDA Calculator measures earnings before interest, taxes, depreciation, and amortization. EBITDA is widely used by investors and analysts to evaluate a company's operating performance by focusing on profitability from core operations. It strips out financing decisions, tax environments, and non-cash accounting charges to provide a cleaner view of operational efficiency.",
   "howItWorks": "Enter your total revenue, total operating expenses, depreciation expense, and amortization expense. The calculator subtracts operating expenses from revenue to get operating income, then adds back depreciation and amortization since these are non-cash charges. The result is EBITDA, which represents cash earnings from operations before capital structure and tax considerations.",
   "stepByStep": "Gather revenue and operating expense figures from your income statement. Identify depreciation and amortization from your fixed asset and intangible asset schedules. Start with revenue, subtract operating expenses, then add back depreciation and amortization. The resulting EBITDA figure is commonly used in valuation multiples and lender covenant calculations.",
-  "realWorldExample": "A manufacturing company reports $1,000,000 in revenue, $700,000 in operating expenses, $50,000 in depreciation, and $30,000 in amortization. Their EBITDA is $380,000. An acquirer evaluating the company at a 6x EBITDA multiple would value the business at approximately $2,280,000.",
+  "realWorldExample": "A manufacturing company reports $1,000,000 in revenue, $700,000 in operating expenses, $50,000 in depreciation, and $30,000 in amortization. Their EBITDA is $380,000. An acquirer evaluating the company at a 6x EBITDA multiple would value the business at approximately $2,280,000. EBITDA is an operating proxy, not cash flow, and forgetting that is the classic misuse: the same manufacturer can post rising EBITDA while buying a $300,000 delivery fleet, paying out real cash that the metric never reflects because depreciation is added back. Use EBITDA for valuation multiples and peer comparisons, but build cash runway and refinancing decisions from the cash flow statement.",
   "whenToUse": [
   "Preparing financial statements for investor or lender review",
   "Calculating valuation multiples for fundraising or acquisition",
@@ -3053,7 +3175,7 @@ export const calcProse = {
   "whatIsIt": "The Cash Burn Ratio Calculator measures how many months a startup can continue operating before exhausting its cash reserves. It divides the current cash balance by the monthly net burn rate. This metric, also called runway multiple, is the single most important cash health indicator for early-stage and growth-stage companies.",
   "howItWorks": "Enter your current cash balance including all bank accounts and liquid investments. Enter your monthly net burn rate the amount by which expenses exceed revenue each month. The calculator divides cash by burn to show how many months of operations remain at the current spending level.",
   "stepByStep": "Total all cash held in checking, savings, and money market accounts. Calculate monthly net burn by subtracting revenue from total monthly expenses. Divide cash balance by monthly burn to determine how many months the company can operate. Track this number monthly and flag any downward trend.",
-  "realWorldExample": "A startup with $750,000 in the bank and a monthly net burn of $63,000 has a cash burn ratio of approximately 11.9 months. If the team reduces burn to $50,000 per month, the ratio extends to 15 months, providing more time to reach profitability or secure the next funding round.",
+  "realWorldExample": "A startup with $750,000 in the bank and a monthly net burn of $63,000 has a cash burn ratio of approximately 11.9 months. If the team reduces burn to $50,000 per month, the ratio extends to 15 months, providing more time to reach profitability or secure the next funding round. One noisy month can distort the ratio, a $120,000 annual software license paid in January pushes that month's burn to $183,000 and momentarily drops the ratio toward 4 months, while the true annualized picture is unchanged. Use a rolling three-month average burn when computing the ratio so one-time costs do not masquerade as a cash crisis or get ignored as a runaway trend.",
   "whenToUse": [
   "Monthly cash health reviews with the executive team",
   "Determining the urgency and timing of the next fundraising round",
@@ -3252,7 +3374,7 @@ export const calcProse = {
   "whatIsIt": "The Revenue Per Employee Calculator measures how efficiently a company generates revenue relative to its workforce size. It divides total annual revenue by the total number of employees. This metric is widely used to compare operational efficiency across companies and industries, with higher values indicating more productive or automated operations.",
   "howItWorks": "Enter your company's total annual revenue from the most recent fiscal year. Enter the total number of full-time equivalent employees. The calculator divides revenue by employee count to produce revenue per employee. A higher figure suggests greater operational efficiency, though optimal values vary significantly by industry and business model.",
   "stepByStep": "Pull your annual revenue from your income statement or financial records. Count all full-time equivalent employees including contractors who work consistently. Divide annual revenue by total headcount to calculate revenue per employee. Compare this metric against industry benchmarks to assess your company's efficiency relative to peers.",
-  "realWorldExample": "A SaaS company with $2,000,000 in annual revenue and 50 employees generates $40,000 in revenue per employee. If the industry average for SaaS companies of similar size is $60,000, the company may have room to improve operational efficiency or may be earlier in its growth trajectory with a larger team building the product.",
+  "realWorldExample": "A SaaS company with $2,000,000 in annual revenue and 50 employees generates $40,000 in revenue per employee. If the industry average for SaaS companies of similar size is $60,000, the company may have room to improve operational efficiency or may be earlier in its growth trajectory with a larger team building the product. The metric measures the business model more than the effort: a $5M-revenue agency billing client hours with 80 deliverable staff shows roughly $62,500 per employee, while a $5M-revenue platform business with 12 people shows about $416,667, and neither is better, since agencies sell labor as the product. The ratio also dips right after a team hires ahead of revenue, so compare against companies in the same model and revenue band and watch the trend over four to six quarters rather than one snapshot.",
   "whenToUse": [
   "Benchmarking operational efficiency against industry peers",
   "Evaluating the ROI of new hires and team expansion plans",
@@ -3446,7 +3568,7 @@ export const calcProse = {
   "whatIsIt": "The Average Revenue Per User Calculator measures the amount of revenue generated per user over a defined period. ARPU is a core metric for subscription businesses, marketplaces, and any company with a user-based revenue model. It helps teams understand pricing effectiveness, user tier performance, and overall revenue per customer relationship.",
   "howItWorks": "Enter your total monthly revenue from all sources including subscriptions, usage fees, and one-time charges. Enter the total number of active users during the same period. The calculator divides revenue by users to determine the average revenue each user contributes. A rising ARPU indicates successful upselling or pricing power.",
   "stepByStep": "Total all revenue generated during the measurement month from your billing system. Count all active users who generated revenue or had access to paid features during that month. Divide monthly revenue by total users to calculate ARPU. Track this number monthly to identify trends in monetization and user behavior.",
-  "realWorldExample": "A SaaS platform generates $50,000 in monthly revenue from 10,000 active users. Their ARPU is $5.00 per user per month. If they introduce a premium tier and ARPU rises to $6.50 over the next quarter, the pricing change is successfully increasing per-user revenue without losing subscriber count.",
+  "realWorldExample": "A SaaS platform generates $50,000 in monthly revenue from 10,000 active users. Their ARPU is $5.00 per user per month. If they introduce a premium tier and ARPU rises to $6.50 over the next quarter, the pricing change is successfully increasing per-user revenue without losing subscriber count. Blended ARPU also hides the split between free and paying users: if 9,000 of those users are free, the 1,000 paying users each really contribute about $50 (ARPPU) even though blended ARPU shows $5.00. Comparing blended ARPU across two apps is only meaningful when their free-to-paid mixes are similar, so report ARPPU alongside ARPU before changing pricing based on that number.",
   "whenToUse": [
   "Monitoring per-user revenue trends month over month",
   "Evaluating the impact of pricing changes on average revenue",
@@ -3533,6 +3655,36 @@ export const calcProse = {
     }
   ]
 },
+  "benchmarks": {
+  "caption": "Blended average revenue per user by business model (per month)",
+  "headers": [
+    "Model",
+    "Typical ARPU",
+    "Strong ARPU"
+  ],
+  "rows": [
+    [
+      "Consumer / freemium B2C",
+      "$1-$5",
+      "$8+"
+    ],
+    [
+      "B2B self-serve SaaS (SMB)",
+      "$15-$40",
+      "$60+"
+    ],
+    [
+      "Mid-market SaaS (seat-based)",
+      "$60-$120",
+      "$150+"
+    ],
+    [
+      "Enterprise SaaS",
+      "$120-$300+",
+      "$400+"
+    ]
+  ]
+},
   "practicalTips": [
   "Decide deliberately whether users means all users or paying users only, and label your reports consistently.",
   "Track ARPU by plan and segment; blended ARPU hides whether premium tiers are actually growing.",
@@ -3609,7 +3761,7 @@ export const calcProse = {
   "whatIsIt": "The SaaS Quick Ratio Calculator measures the ratio of revenue growth from new and expansion MRR relative to revenue lost from churned and contraction MRR. A quick ratio above 4 is considered excellent, meaning the company is growing MRR four times faster than it is losing it. This metric is widely tracked by SaaS investors and leadership teams.",
   "howItWorks": "Enter your new MRR from newly acquired customers, expansion MRR from upgrades and cross-sells, churned MRR from customers who canceled, and contraction MRR from downgrades. The calculator adds new and expansion MRR, adds churned and contraction MRR, then divides growth by loss to produce the quick ratio.",
   "stepByStep": "Pull new and expansion MRR from your billing system's monthly reconciliation. Calculate churned and contraction MRR from cancellation and downgrade records. Add new and expansion to get total MRR growth. Add churned and contraction to get total MRR loss. Divide growth by loss to find your quick ratio.",
-  "realWorldExample": "A SaaS company reports $10,000 in new MRR, $3,000 in expansion MRR, $4,000 in churned MRR, and $1,000 in contraction MRR. Their quick ratio is 2.6 ($13,000 growth divided by $5,000 loss). This means they are growing MRR 2.6 times faster than they are losing it. A ratio above 4 is ideal for most SaaS businesses.",
+  "realWorldExample": "A SaaS company reports $10,000 in new MRR, $3,000 in expansion MRR, $4,000 in churned MRR, and $1,000 in contraction MRR. Their quick ratio is 2.6 ($13,000 growth divided by $5,000 loss). This means they are growing MRR 2.6 times faster than they are losing it. A ratio above 4 is ideal for most SaaS businesses. The ratio misleads when the loss side is tiny: a company growing $15,000 in new MRR while losing only $2,000 shows a 7.5 quick ratio that looks far stronger than a peer tracking 3.0, but part of that gap is simply lower churn volume on a similar base. Read the ratio alongside absolute churned dollars and the split between contraction and full cancellation, because downgrades are recoverable while cancellations usually are not.",
   "whenToUse": [
   "Monthly SaaS growth health reviews with the executive team",
   "Evaluating whether growth is outpacing churn at a sustainable rate",
@@ -3831,7 +3983,7 @@ export const calcProse = {
   "whatIsIt": "The Rule of 40 Calculator measures SaaS business health by adding revenue growth percentage to profit margin percentage. The rule states that a healthy SaaS company should have a combined growth rate and profit margin of at least 40%. It balances the trade-off between growth and profitability, acknowledging that high-growth companies may operate at lower margins.",
   "howItWorks": "Enter your revenue growth rate as a percentage and your profit margin as a percentage. The calculator adds both figures together. If the sum is 40 or higher, the company passes the Rule of 40 threshold. A result above 40 indicates strong business health, while below 40 suggests the company may need to improve growth or profitability.",
   "stepByStep": "Calculate your year-over-year revenue growth percentage from your financial data. Determine your profit margin percentage from your income statement. Add the two percentages together. If the total is 40 or above, the business meets the Rule of 40 standard. Use this metric to track progress toward financial health goals.",
-  "realWorldExample": "A SaaS company growing at 30% annually with a 15% profit margin scores 45 on the Rule of 40, exceeding the 40-point threshold. This signals healthy business performance. A different company growing at 50% with a negative 20% margin scores 30, indicating they may need to focus on improving profitability despite strong growth.",
+  "realWorldExample": "A SaaS company growing at 30% annually with a 15% profit margin scores 45 on the Rule of 40, exceeding the 40-point threshold. This signals healthy business performance. A different company growing at 50% with a negative 20% margin scores 30, indicating they may need to focus on improving profitability despite strong growth. The same score can hide opposite risk because the rule simply adds two very different numbers: two businesses at exactly 50 are far apart if one reaches it with 70% growth and negative 20% margin, burning capital to gain share, while the other sits at 10% growth and 40% margin, a cash machine with limited upside. Treat the 40-point line as a health gate rather than a target for trading away profitability, and look at the growth-to-margin split behind every score.",
   "whenToUse": [
   "Quarterly business health assessments for the management team",
   "Evaluating the balance between growth investment and profitability",

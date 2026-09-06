@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeftRight, Copy, RotateCcw, Share2 } from "lucide-react";
 import { currencies, getCurrencyFlag, popularCurrencyCodes } from "../data/currencies.js";
 import { getCompactScale } from "../utils/format.js";
+import { trackEvent } from "../hooks/useAnalytics.js";
 
 const API_BASE = "https://open.er-api.com/v6/latest";
 
@@ -51,6 +52,22 @@ export default function CurrencyConverterTool({ calculator }) {
   const [copied, setCopied] = useState(false);
   const [shared, setShared] = useState(false);
   const mountedRef = useRef(false);
+  const lastViewedRef = useRef(null);
+
+  useEffect(() => {
+    // Deferred one tick: child effects run before the parent layout's
+    // useAnalytics initializes window.gtag on first paint.
+    const timer = setTimeout(() => {
+      if (lastViewedRef.current === calculator.slug) return;
+      lastViewedRef.current = calculator.slug;
+      trackEvent("calculator_view", {
+        calculator_name: calculator.slug,
+        calculator_category: calculator.category,
+        page_path: window.location.pathname,
+      });
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [calculator]);
 
   useEffect(() => {
     mountedRef.current = true;
@@ -118,6 +135,21 @@ export default function CurrencyConverterTool({ calculator }) {
 
   const isReady = numericAmount !== null && exchangeRate !== null;
 
+  // Fire once per settled conversion — the timeout resets while the amount or
+  // currency pair keeps changing, so typing produces a single event.
+  useEffect(() => {
+    if (!isReady) return undefined;
+    const timer = setTimeout(() => {
+      trackEvent("calculator_calculate", {
+        calculator_name: calculator.slug,
+        calculator_category: calculator.category,
+        from_currency: fromCurrency,
+        to_currency: toCurrency,
+      });
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, [calculator, numericAmount, exchangeRate, fromCurrency, toCurrency]);
+
   const exampleResult = useMemo(() => {
     return 100 * (rates?.["INR"] || 83.5);
   }, [rates]);
@@ -169,6 +201,10 @@ export default function CurrencyConverterTool({ calculator }) {
     setShared(false);
     setAnnouncement("Currency converter inputs cleared.");
     setTimeout(() => setAnnouncement(""), 2000);
+    trackEvent("calculator_reset", {
+      calculator_name: calculator.slug,
+      calculator_category: calculator.category,
+    });
   };
 
   const handleCopy = async () => {
@@ -179,6 +215,10 @@ export default function CurrencyConverterTool({ calculator }) {
       setCopied(true);
       setAnnouncement("Conversion result copied to clipboard.");
       setTimeout(() => { setCopied(false); setAnnouncement(""); }, 2000);
+      trackEvent("calculator_copy", {
+        calculator_name: calculator.slug,
+        calculator_category: calculator.category,
+      });
     } catch {
       setAnnouncement("Result could not be copied.");
       setTimeout(() => setAnnouncement(""), 2000);
@@ -193,6 +233,11 @@ export default function CurrencyConverterTool({ calculator }) {
         setShared(true);
         setAnnouncement("Result shared.");
         setTimeout(() => { setShared(false); setAnnouncement(""); }, 2000);
+        trackEvent("calculator_share", {
+          calculator_name: calculator.slug,
+          calculator_category: calculator.category,
+          method: "native",
+        });
       } catch {
         setAnnouncement("Share canceled.");
         setTimeout(() => setAnnouncement(""), 2000);
@@ -203,6 +248,11 @@ export default function CurrencyConverterTool({ calculator }) {
         setShared(true);
         setAnnouncement("Calculator link copied to clipboard.");
         setTimeout(() => { setShared(false); setAnnouncement(""); }, 2000);
+        trackEvent("calculator_share", {
+          calculator_name: calculator.slug,
+          calculator_category: calculator.category,
+          method: "clipboard",
+        });
       } catch {
         setAnnouncement("Calculator link could not be copied.");
         setTimeout(() => setAnnouncement(""), 2000);
