@@ -8,8 +8,10 @@ Allow: /
 
 Sitemap: https://www.calciocalc.com/sitemap.xml
 
-# AI / discovery pointers (see also llms.txt)
-# LLM-friendly overview: https://www.calciocalc.com/llms.txt
+# AI / discovery pointers
+# Short index: https://www.calciocalc.com/llms.txt
+# Full calculator and guide index: https://www.calciocalc.com/llms-full.txt
+# Blog questions and answers: https://www.calciocalc.com/blog/llms.txt
 
 # Traditional search engines
 User-agent: Googlebot
@@ -100,3 +102,4 @@ Allow: /
 
 User-agent: Grok
 Allow: /
+
