@@ -1,16 +1,24 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import { ArrowRight, BarChart3, Menu, Search, X } from "lucide-react";
-import { Link, NavLink } from "react-router-dom";
+import { ArrowRight, BarChart3, Menu, X } from "lucide-react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { BRAND } from "../config/brand";
 import { categories } from "../data/categories.js";
+import PillNav from "./PillNav.jsx";
 
 const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const nav = [
   ...categories.map((c) => [c.id === "ai" ? "AI" : capitalize(c.id), `/calculators/${c.id}`]),
-  ["Blog", "/blog"]
+  ["Guides", "/blog"],
+  ["About", "/about"],
+  ["Tools", "/search"]
 ];
 
+function PillNavLink({ href, ...props }) {
+  return <NavLink to={href} end={href === "/"} {...props} />;
+}
+
 export default function Layout({ children }) {
+  const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const menuButtonRef = useRef(null);
   const closeButtonRef = useRef(null);
@@ -71,25 +79,39 @@ export default function Layout({ children }) {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-ink">
         Skip to content
       </a>
-      <header className="sticky top-0 z-40 border-b border-line/80 bg-ink/88 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-white/5 bg-[#070b0a]/85 backdrop-blur-xl">
         <div className="container-page flex h-16 items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-3 text-lg font-black text-white" aria-label={`${BRAND.name} home`}>
             <span className="grid h-9 w-9 place-items-center rounded-md bg-accent text-ink"><BarChart3 size={20} /></span>
             {BRAND.name}
           </Link>
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation">
-            {nav.map(([label, to]) => (
-              <NavLink key={to} to={to} className={({ isActive }) => `rounded-md px-3 py-2 text-sm font-semibold ${isActive ? "bg-white/10 text-accent" : "text-slate-300 hover:text-white"}`}>
-                {label}
-              </NavLink>
-            ))}
-          </nav>
+          <div className="hidden lg:flex lg:items-center">
+            <PillNav
+              items={nav.map(([label, href]) => ({ label, href }))}
+              activeHref={nav.find(([, href]) => location.pathname === href || location.pathname.startsWith(`${href}/`))?.[1]}
+              linkComponent={PillNavLink}
+              layout="joined"
+              size="sm"
+              theme="dark"
+              surface="glass"
+              itemStyle="pill"
+              hoverEffect="fill"
+              indicator="dot"
+              highlightColor="#5ed29c"
+              highlightTextColor="#070b0a"
+              barColor="rgba(7, 11, 10, 0.72)"
+              textColor="#f4f4f5"
+              collapse="never"
+              intro={false}
+              ariaLabel="Main navigation"
+              className="calcio-pill-nav"
+            />
+          </div>
           <div className="flex items-center gap-2">
-            <Link to="/search" className="button-secondary hidden sm:inline-flex"><Search size={16} /> Search</Link>
             <button
               ref={menuButtonRef}
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="button-secondary md:hidden"
+              className="button-secondary lg:hidden"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation"
@@ -103,7 +125,7 @@ export default function Layout({ children }) {
       <div
         id="mobile-navigation"
         ref={mobileDialogRef}
-        className={`fixed inset-0 z-50 md:hidden transition-[opacity,visibility] duration-300 ${mobileOpen ? "visible opacity-100" : "invisible opacity-0"}`}
+        className={`fixed inset-0 z-50 lg:hidden transition-[opacity,visibility] duration-300 ${mobileOpen ? "visible opacity-100" : "invisible opacity-0"}`}
         aria-modal="true"
         role="dialog"
         aria-label="Mobile navigation"
@@ -114,23 +136,29 @@ export default function Layout({ children }) {
           onClick={close}
         />
         <div
-          className={`fixed right-0 top-0 flex h-full w-72 flex-col bg-panel border-l border-line p-6 shadow-2xl transition-transform duration-300 ${mobileOpen ? "translate-x-0" : "translate-x-full"}`}
+          className={`fixed inset-0 flex h-full w-full flex-col bg-[#070b0a] p-6 shadow-2xl transition-transform duration-300 ${mobileOpen ? "translate-x-0" : "translate-x-full"}`}
         >
-          <button
-            ref={closeButtonRef}
-            onClick={close}
-            className="self-end button-secondary p-2"
-            aria-label="Close menu"
-          >
-            <X size={18} />
-          </button>
-          <nav className="mt-8 flex flex-col gap-2" aria-label="Mobile navigation">
+          <div className="flex items-center justify-between">
+            <Link to="/" onClick={close} className="flex items-center gap-3 text-lg font-black text-white" aria-label={`${BRAND.name} home`}>
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-[#5ed29c] text-[#070b0a]"><BarChart3 size={20} /></span>
+              {BRAND.name}
+            </Link>
+            <button
+              ref={closeButtonRef}
+              onClick={close}
+              className="button-secondary rounded-full p-3"
+              aria-label="Close menu"
+            >
+              <X size={18} />
+            </button>
+          </div>
+          <nav className="mx-auto mt-12 flex w-full max-w-sm flex-col gap-2" aria-label="Mobile navigation">
             {nav.map(([label, to]) => (
               <NavLink
                 key={to}
                 to={to}
                 onClick={close}
-                className={({ isActive }) => `rounded-md px-4 py-3 text-base font-semibold ${isActive ? "bg-white/10 text-accent" : "text-slate-300 hover:text-white hover:bg-white/5"}`}
+                className={({ isActive }) => `rounded-xl px-5 py-4 text-xl font-semibold transition-colors ${isActive ? "bg-[#5ed29c] text-[#070b0a]" : "text-white/70 hover:bg-white/5 hover:text-white"}`}
               >
                 {label}
               </NavLink>
@@ -207,3 +235,4 @@ export default function Layout({ children }) {
     </div>
   );
 }
+
