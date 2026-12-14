@@ -15,7 +15,7 @@ import WorkedExample from "../components/WorkedExample.jsx";
 import InterpretationCard from "../components/InterpretationCard.jsx";
 import { calculatorsByCategory, getCalculator, getCategory } from "../data/calculators.js";
 import { getInternalLinks } from "../data/internalLinks.js";
-import { breadcrumbSchema, faqSchema, webApplicationSchema } from "../utils/schema.js";
+import { breadcrumbSchema, calculatorApplicationSchema, faqSchema } from "../utils/schema.js";
 
 export default function CalculatorPage({ prose = {} }) {
   const { slug } = useParams();
@@ -39,7 +39,7 @@ export default function CalculatorPage({ prose = {} }) {
         title={`${calculator.title} - Free Online Tool`}
         description={calculator.description}
         path={`/calculator/${calculator.slug}`}
-        schema={[webApplicationSchema, breadcrumbSchema(crumbs), faqSchema(calculator.faqs)]}
+        schema={[calculatorApplicationSchema(calculator), breadcrumbSchema(crumbs), faqSchema(calculator.faqs)]}
       />
       <Breadcrumbs items={crumbs} />
       <section className="container-page py-10">
@@ -234,3 +234,4 @@ export default function CalculatorPage({ prose = {} }) {
     </>
   );
 }
+
