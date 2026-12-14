@@ -13,9 +13,9 @@ function inlineCss() {
     transformIndexHtml: {
       order: "post",
       handler(html, ctx) {
-        const cssAsset = Object.values(ctx.bundle || {}).find(
-          (asset) => asset.type === "asset" && asset.fileName.startsWith("assets/") && asset.fileName.endsWith(".css")
-        );
+        const cssAsset = Object.values(ctx.bundle || {})
+          .filter((asset) => asset.type === "asset" && asset.fileName.startsWith("assets/") && asset.fileName.endsWith(".css") && typeof asset.source === "string")
+          .sort((left, right) => right.source.length - left.source.length)[0];
         if (!cssAsset || typeof cssAsset.source !== "string") return html;
         const localLink = /<link rel="stylesheet"[^>]*href="\/assets\/[^"]+\.css"[^>]*>\s*/;
         if (!localLink.test(html)) return html;
@@ -61,3 +61,4 @@ export default defineConfig({
     },
   },
 });
+
