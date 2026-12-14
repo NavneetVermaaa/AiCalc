@@ -165,7 +165,6 @@ export default function Layout({ children }) {
             ))}
           </nav>
           <div className="mt-auto border-t border-line pt-6">
-            <Link to="/about" onClick={close} className="block rounded-md px-4 py-2 text-sm text-slate-400 hover:text-white">About</Link>
             <Link to="/contact" onClick={close} className="block rounded-md px-4 py-2 text-sm text-slate-400 hover:text-white">Contact</Link>
           </div>
         </div>
