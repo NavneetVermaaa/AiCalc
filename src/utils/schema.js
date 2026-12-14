@@ -27,6 +27,22 @@ export const webApplicationSchema = {
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
 };
 
+export const calculatorApplicationSchema = (calculator) => ({
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: calculator.title,
+  url: `${siteUrl}/calculator/${calculator.slug}`,
+  applicationCategory: "BusinessApplication",
+  description: calculator.description,
+  operatingSystem: "Web",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  featureList: [
+    `Formula: ${calculator.formula}`,
+    "Calculations run in the browser",
+    "Inputs are not sent to a server"
+  ]
+});
+
 export const faqSchema = (faqs = []) => ({
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -48,20 +64,29 @@ export const breadcrumbSchema = (items) => ({
   }))
 });
 
-const author = {
-  "@type": "Person",
-  name: "Navneet Verma",
-  jobTitle: "AI Automation Developer & Web Engineer",
-  description: "AI Automation Developer & Web Engineer specializing in AI APIs, workflow automation, SaaS tools, developer resources, and cost optimization. Builds practical calculators and technical resources that help businesses understand pricing, automation, and operational efficiency."
+const validIsoDate = (value) => /^\d{4}-\d{2}-\d{2}$/.test(String(value || "")) &&
+  !Number.isNaN(new Date(`${value}T00:00:00Z`).getTime()) &&
+  new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) === value;
+
+export const articleSchema = (post) => {
+  const authorName = String(post.author || "").trim();
+  const articleUrl = `${siteUrl}/blog/${post.slug}`;
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.metaTitle || post.title,
+    description: post.description,
+    mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
+    author: authorName && !/editorial\s+team/i.test(authorName)
+      ? { "@type": "Person", name: authorName, url: `${siteUrl}/about` }
+      : { "@type": "Organization", name: organization.name, url: organization.url },
+    publisher: { "@type": "Organization", ...organization }
+  };
+
+  const publishedDate = post.publishedDate || post.date;
+  const modifiedDate = post.updatedDate || post.publishedDate || post.date;
+  if (validIsoDate(publishedDate)) schema.datePublished = publishedDate;
+  if (validIsoDate(modifiedDate)) schema.dateModified = modifiedDate;
+  return schema;
 };
 
-export const articleSchema = (post) => ({
-  "@context": "https://schema.org",
-  "@type": "Article",
-  headline: post.metaTitle || post.title,
-  description: post.description,
-  datePublished: post.publishedDate || post.date,
-  dateModified: post.updatedDate || post.date,
-  author,
-  publisher: organization
-});
