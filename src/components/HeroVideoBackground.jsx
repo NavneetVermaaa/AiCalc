@@ -17,12 +17,17 @@ export default function HeroVideoBackground() {
       const Hls = window.Hls;
       if (cancelled || !Hls?.isSupported()) return;
       hls = new Hls({ enableWorker: false });
+      hls.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}));
       hls.loadSource(STREAM_URL);
       hls.attachMedia(video);
     };
 
-    if (video.canPlayType("application/vnd.apple.mpegurl")) {
+    const nativeHls = video.canPlayType("application/vnd.apple.mpegurl");
+    const isSafari = /Safari/i.test(navigator.userAgent) && !/(Chrome|Chromium|CriOS|Edg|OPR)/i.test(navigator.userAgent);
+
+    if (isSafari && nativeHls) {
       video.src = STREAM_URL;
+      video.play().catch(() => {});
     } else if (window.Hls) {
       startHls();
     } else {
@@ -35,6 +40,12 @@ export default function HeroVideoBackground() {
         document.head.appendChild(script);
       }
       script.addEventListener("load", startHls, { once: true });
+      script.addEventListener("error", () => {
+        if (!cancelled && nativeHls) {
+          video.src = STREAM_URL;
+          video.play().catch(() => {});
+        }
+      }, { once: true });
     }
 
     return () => {
