@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, BadgeCheck, Gauge, LineChart, Lock, Rocket, ShieldCheck, Wrench } from "lucide-react";
 import SEO from "../components/SEO.jsx";
+import CurvedLoop from "../components/CurvedLoop.jsx";
+import HeroVideoBackground from "../components/HeroVideoBackground.jsx";
 import { BRAND } from "../config/brand";
 import { calculators, categories } from "../data/calculators.js";
 import { getPublishedPosts } from "../data/blogs.js";
@@ -50,40 +52,71 @@ export default function Home() {
         schema={[webSiteSchema, organizationSchema, webApplicationSchema, faqSchema(homepageFaqs)]}
       />
 
-      <section className="container-page grid min-h-[calc(100vh-4rem)] items-center gap-10 py-12 lg:grid-cols-[1fr_0.9fr]">
-        <div>
-          <p className="eyebrow">{BRAND.name}Calc</p>
-          <h1 className="mt-4 max-w-4xl text-5xl font-black leading-tight text-white sm:text-6xl lg:text-7xl">
-            Business calculators with the formula included.
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-200">
-            Estimate AI costs, SaaS metrics, campaign returns, and finance numbers. No signup, no paywall, no hidden math.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/calculator/openai-cost-calculator" className="button-primary">
-              Estimate AI Costs <ArrowRight size={17} />
-            </Link>
-            <Link to="#popular-calculators" className="button-secondary">
-              Browse Calculators
-            </Link>
-          </div>
-          <dl className="mt-10 grid max-w-2xl grid-cols-3 gap-4 border-y border-line py-5">
-            <div>
-              <dt className="text-xs font-semibold uppercase tracking-wider text-slate-400">Library</dt>
-              <dd className="mt-1 text-2xl font-black text-white">60+</dd>
-            </div>
-            <div>
-              <dt className="text-xs font-semibold uppercase tracking-wider text-slate-400">Cost</dt>
-              <dd className="mt-1 text-2xl font-black text-white">Free</dd>
-            </div>
-            <div>
-              <dt className="text-xs font-semibold uppercase tracking-wider text-slate-400">Privacy</dt>
-              <dd className="mt-1 text-2xl font-black text-white">Local</dd>
-            </div>
-          </dl>
+      <section className="home-hero relative isolate min-h-[calc(100svh-4rem)] overflow-hidden bg-[#070b0a]">
+        <HeroVideoBackground />
+        <div className="home-hero-grid" aria-hidden="true">
+          <span />
+          <span />
+          <span />
         </div>
+        <svg className="home-hero-glow" viewBox="0 0 1000 300" aria-hidden="true">
+          <defs>
+            <filter id="home-glow-blur" x="-30%" y="-100%" width="160%" height="300%">
+              <feGaussianBlur stdDeviation="25" />
+            </filter>
+            <linearGradient id="home-glow-gradient" x1="0" x2="1">
+              <stop offset="0" stopColor="#0b7057" stopOpacity="0.25" />
+              <stop offset="0.5" stopColor="#5ed29c" stopOpacity="0.8" />
+              <stop offset="1" stopColor="#087d70" stopOpacity="0.2" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="500" cy="150" rx="390" ry="66" fill="url(#home-glow-gradient)" filter="url(#home-glow-blur)" />
+        </svg>
 
-        <div className="rounded-lg border border-line bg-panel p-5 shadow-clean">
+        <div className="container-page relative z-10 grid min-h-[calc(100svh-4rem)] items-center gap-10 py-12 lg:grid-cols-[1fr_0.9fr] lg:py-10">
+          <div className="home-hero-copy">
+            <div className="hero-glass-card -translate-y-[50px] mb-[-38px] mx-auto lg:mx-0">
+              <p className="text-[14px] font-semibold tracking-[0.14em] text-[#5ed29c]">[ 60+ TOOLS ]</p>
+              <p className="mt-4 text-[18px] font-semibold leading-tight text-white">Clear math for <span className="font-instrument italic text-[#5ed29c]">confident</span> decisions.</p>
+              <p className="mt-3 text-[11px] leading-5 text-white/65">Free calculators. Visible formulas. Your inputs stay in your browser.</p>
+              <div className="mt-4 h-px w-10 bg-[#5ed29c]/70" />
+              <p className="mt-3 text-[10px] uppercase tracking-[0.18em] text-white/45">CalcioCalc · since day one</p>
+            </div>
+
+            <div className="home-hero-copy-inner text-center lg:text-left">
+              <p className="home-hero-eyebrow">Clear tools for better decisions</p>
+              <h1 className="mt-4 max-w-4xl text-[40px] font-black uppercase leading-[0.98] tracking-[-0.055em] text-white sm:text-6xl lg:text-[72px]">
+                Numbers that move your business<span className="text-[#5ed29c]">.</span>
+              </h1>
+              <p className="mt-5 max-w-2xl text-sm leading-7 text-white/70 sm:text-base">
+                Estimate AI costs, SaaS metrics, campaign returns, and finance numbers. No signup, no paywall, no hidden math.
+              </p>
+              <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
+                <Link to="/search" className="hero-cta">
+                  Explore Calculators <ArrowRight size={17} />
+                </Link>
+                <Link to="#popular-calculators" className="hero-secondary">
+                  Browse popular tools
+                </Link>
+              </div>
+              <dl className="mx-auto mt-9 grid max-w-xl grid-cols-3 gap-4 border-y border-white/10 py-4 text-left lg:mx-0">
+                <div>
+                  <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/45">Library</dt>
+                  <dd className="mt-1 text-xl font-black text-white">60+</dd>
+                </div>
+                <div>
+                  <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/45">Cost</dt>
+                  <dd className="mt-1 text-xl font-black text-white">Free</dd>
+                </div>
+                <div>
+                  <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/45">Privacy</dt>
+                  <dd className="mt-1 text-xl font-black text-white">Local</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <div className="home-preview-card rounded-2xl border border-white/10 bg-[#070b0a]/55 p-5 shadow-2xl backdrop-blur-xl sm:p-6">
           <div className="flex items-center justify-between gap-4 border-b border-line pb-4">
             <div>
               <p className="eyebrow">Worked example</p>
@@ -108,7 +141,26 @@ export default function Home() {
           <p className="mt-5 rounded-md border border-line bg-ink p-4 font-mono text-xs leading-6 text-slate-300">
             (requests x input tokens x input price) + output cost
           </p>
+          </div>
         </div>
+      </section>
+
+      <section className="home-marquee" aria-label="CalcioCalc principles">
+        <CurvedLoop
+          marqueeText="Clear formulas ✦ Better decisions ✦ Private by design ✦"
+          shape="arc"
+          speed={1.25}
+          curveAmount={110}
+          direction="left"
+          fontSize={54}
+          fontWeight={600}
+          letterSpacing={1}
+          color="#5ed29c"
+          edgeFade={0.12}
+          interactive={false}
+          pauseOnHover
+          className="home-marquee-text"
+        />
       </section>
 
       <section id="popular-calculators" className="container-page py-12">
@@ -225,3 +277,4 @@ export default function Home() {
     </>
   );
 }
+
