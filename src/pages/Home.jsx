@@ -77,10 +77,10 @@ export default function Home() {
           <div className="home-hero-copy">
             <div className="hero-glass-card -translate-y-[50px] mb-[-38px] mx-auto lg:mx-0">
               <p className="text-[14px] font-semibold tracking-[0.14em] text-[#5ed29c]">[ 60+ TOOLS ]</p>
-              <p className="mt-4 text-[18px] font-semibold leading-tight text-white">Clear math for <span className="font-instrument italic text-[#5ed29c]">confident</span> decisions.</p>
-              <p className="mt-3 text-[11px] leading-5 text-white/65">Free calculators. Visible formulas. Your inputs stay in your browser.</p>
-              <div className="mt-4 h-px w-10 bg-[#5ed29c]/70" />
-              <p className="mt-3 text-[10px] uppercase tracking-[0.18em] text-white/45">CalcioCalc · since day one</p>
+              <p className="mt-2 text-[18px] font-semibold leading-tight text-white">Clear formulas for <span className="font-instrument italic text-[#5ed29c]">better</span> decisions.</p>
+              <p className="mt-2 text-[11px] leading-4 text-white/65">Free tools. Private inputs. Visible formulas.</p>
+              <div className="mt-3 h-px w-10 bg-[#5ed29c]/70" />
+              <p className="mt-2 text-[9px] uppercase tracking-[0.16em] text-white/45">Transparent by design</p>
             </div>
 
             <div className="home-hero-copy-inner text-center lg:text-left">
