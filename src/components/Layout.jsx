@@ -4,6 +4,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { BRAND } from "../config/brand";
 import { categories } from "../data/categories.js";
 import PillNav from "./PillNav.jsx";
+import HeroVideoBackground from "./HeroVideoBackground.jsx";
 
 const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const nav = [
@@ -75,7 +76,9 @@ export default function Layout({ children }) {
   }, [mobileOpen]);
 
   return (
-    <div className="min-h-screen">
+    <div className="relative z-[1] min-h-screen">
+      <div className="global-shape-grid" aria-hidden="true" />
+      <div className="site-atmosphere" aria-hidden="true"><HeroVideoBackground /></div>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-ink">
         Skip to content
       </a>

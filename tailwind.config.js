@@ -7,26 +7,27 @@ export default {
         sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"]
       },
       colors: {
-        ink: '#0b1220',
-        panel: '#111827',
-        line: '#293548',
+        ink: '#070b0a',
+        panel: '#0d1512',
+        line: 'rgba(255,255,255,0.11)',
         accent: {
-          light: '#14B8A6',
-          DEFAULT: '#10B981',
-          dark: '#059669',
+          light: '#78e3b2',
+          DEFAULT: '#5ed29c',
+          dark: '#35ad79',
         },
-        mint: '#10B981',
+        mint: '#5ed29c',
         content: {
           primary: '#F8FAFC',
-          muted: '#94A3B8',
+          muted: '#a8b8b0',
         },
-        sky: '#0ea5e9',
+        sky: '#45c6b2',
         amber: '#f59e0b',
       },
       boxShadow: {
-        clean: "0 18px 45px rgba(2, 6, 23, 0.28)"
+        clean: "0 24px 70px rgba(0, 0, 0, 0.34)"
       }
     }
   },
   plugins: []
 };
+

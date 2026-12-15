@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, BadgeCheck, Gauge, LineChart, Lock, Rocket, ShieldCheck, Wrench } from "lucide-react";
 import SEO from "../components/SEO.jsx";
 import CurvedLoop from "../components/CurvedLoop.jsx";
-import HeroVideoBackground from "../components/HeroVideoBackground.jsx";
+import GridMotionStrip from "../components/GridMotionStrip.jsx";
 import { BRAND } from "../config/brand";
 import { calculators, categories } from "../data/calculators.js";
 import { getPublishedPosts } from "../data/blogs.js";
@@ -52,8 +52,7 @@ export default function Home() {
         schema={[webSiteSchema, organizationSchema, webApplicationSchema, faqSchema(homepageFaqs)]}
       />
 
-      <section className="home-hero relative isolate min-h-[calc(100svh-4rem)] overflow-hidden bg-[#070b0a]">
-        <HeroVideoBackground />
+      <section className="home-hero relative isolate min-h-[calc(100svh-4rem)] overflow-hidden bg-transparent">
         <div className="home-hero-grid" aria-hidden="true">
           <span />
           <span />
@@ -162,6 +161,10 @@ export default function Home() {
           className="home-marquee-text"
         />
       </section>
+
+      <div className="py-3 sm:py-5">
+        <GridMotionStrip />
+      </div>
 
       <section id="popular-calculators" className="container-page py-12">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
