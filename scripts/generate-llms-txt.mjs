@@ -8,12 +8,14 @@ import { blogCategories, getPublishedPosts } from "../src/data/blogs.js";
 
 const siteUrl = (process.env.VITE_SITE_URL || "https://www.calciocalc.com").replace(/\/+$/, "");
 
-const categoryOrder = ["ai", "startup", "marketing", "finance"];
+const categoryOrder = ["ai", "startup", "marketing", "finance", "ecommerce", "real-estate"];
 const proseByCategory = {
   ai: aiProse,
   startup: startupProse,
   marketing: marketingProse,
-  finance: financeProse
+  finance: financeProse,
+  ecommerce: {},
+  "real-estate": {}
 };
 const orderedCategories = categoryOrder
   .map((id) => categories.find((category) => category.id === id))
@@ -35,7 +37,7 @@ const bullet = (lines, value) => { if (value) lines.push(`  ${value}`); };
 const summary = [
   "# CalcioCalc — Free calculators with visible formulas",
   "",
-  "> CalcioCalc provides free, no-signup calculators for AI API costs, SaaS and startup metrics, marketing performance, and finance. Results are calculated in the browser. Each tool shows its formula, assumptions, and practical guidance.",
+  "> CalcioCalc provides free, no-signup calculators for AI API costs, SaaS and startup metrics, marketing performance, finance, e-commerce, and real estate. Results are calculated in the browser. Each tool shows its formula, assumptions, and practical guidance.",
   "",
   "## Calculator categories",
   ""
@@ -74,7 +76,7 @@ summary.push(
 const full = [
   "# CalcioCalc — Full calculator and guide index",
   "",
-  "> CalcioCalc is a free calculator library for AI, startup, marketing, and finance decisions. Inputs are processed in the browser. Results are estimates; review each tool's formula, assumptions, references, and limitations before using results in a critical decision.",
+  "> CalcioCalc is a free calculator library for AI, startup, marketing, finance, e-commerce, and real estate decisions. Inputs are processed in the browser. Results are estimates; review each tool's formula, assumptions, references, and limitations before using results in a critical decision.",
   "",
   `Short index: ${siteUrl}/llms.txt`,
   `Guide answer index: ${siteUrl}/blog/llms.txt`,

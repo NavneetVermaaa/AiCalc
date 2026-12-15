@@ -2062,8 +2062,117 @@ export const calculators = [
     "formula": "Working days = (total days / 7) x working days per week, Weekend = total - working",
     "resultLabel": "Working Days",
     "unit": " days",
-    "lastUpdated": "July 2026",
-    }
+    "lastUpdated": "July 2026"
+  },
+  {
+    id: "average-order-value-calculator",
+    slug: "average-order-value-calculator",
+    category: "ecommerce",
+    title: "Average Order Value Calculator",
+    description: "Calculate the average amount customers spend per completed online order.",
+    fields: [
+      { name: "revenue", label: "Total sales revenue", value: 25000 },
+      { name: "orders", label: "Number of orders", value: 500 }
+    ],
+    compute: (v) => Math.max(Number(v.revenue) || 0, 0) / Math.max(Number(v.orders) || 0, 1),
+    formula: "Average order value = total sales revenue / number of orders",
+    resultLabel: "Average order value",
+    unit: "$",
+    lastUpdated: "July 2026"
+  },
+  {
+    id: "ecommerce-profit-margin-calculator",
+    slug: "ecommerce-profit-margin-calculator",
+    category: "ecommerce",
+    title: "E-commerce Product Margin Calculator",
+    description: "Estimate gross profit and gross margin from a product's selling price and unit cost.",
+    fields: [
+      { name: "sellingPrice", label: "Selling price per item", value: 60 },
+      { name: "unitCost", label: "Product cost per item", value: 24 }
+    ],
+    compute: (v) => {
+      const price = Math.max(Number(v.sellingPrice) || 0, 0);
+      const cost = Math.max(Number(v.unitCost) || 0, 0);
+      return price > 0 ? ((price - cost) / price) * 100 : 0;
+    },
+    formula: "Gross margin = ((selling price - product cost) / selling price) x 100",
+    resultLabel: "Gross margin",
+    unit: "%",
+    lastUpdated: "July 2026"
+  },
+  {
+    id: "inventory-turnover-calculator",
+    slug: "inventory-turnover-calculator",
+    category: "ecommerce",
+    title: "Inventory Turnover Calculator",
+    description: "Measure how many times inventory is sold and replaced during a period.",
+    fields: [
+      { name: "cogs", label: "Cost of goods sold for the period", value: 180000 },
+      { name: "averageInventory", label: "Average inventory value", value: 30000 }
+    ],
+    compute: (v) => Math.max(Number(v.cogs) || 0, 0) / Math.max(Number(v.averageInventory) || 0, 1),
+    formula: "Inventory turnover = cost of goods sold / average inventory value",
+    resultLabel: "Inventory turnover",
+    unit: " times",
+    lastUpdated: "July 2026"
+  },
+  {
+    id: "rental-yield-calculator",
+    slug: "rental-yield-calculator",
+    category: "real-estate",
+    title: "Rental Yield Calculator",
+    description: "Estimate a property's gross annual rental yield from its rent and purchase price.",
+    fields: [
+      { name: "monthlyRent", label: "Monthly rental income", value: 1800 },
+      { name: "purchasePrice", label: "Property purchase price", value: 300000 }
+    ],
+    compute: (v) => {
+      const price = Math.max(Number(v.purchasePrice) || 0, 0);
+      return price > 0 ? (Math.max(Number(v.monthlyRent) || 0, 0) * 12 / price) * 100 : 0;
+    },
+    formula: "Gross rental yield = (monthly rent x 12 / purchase price) x 100",
+    resultLabel: "Gross rental yield",
+    unit: "%",
+    lastUpdated: "July 2026"
+  },
+  {
+    id: "cap-rate-calculator",
+    slug: "cap-rate-calculator",
+    category: "real-estate",
+    title: "Cap Rate Calculator",
+    description: "Calculate a property's capitalization rate using net operating income and property value.",
+    fields: [
+      { name: "annualNOI", label: "Annual net operating income", value: 24000 },
+      { name: "propertyValue", label: "Property value", value: 300000 }
+    ],
+    compute: (v) => {
+      const value = Math.max(Number(v.propertyValue) || 0, 0);
+      return value > 0 ? (Math.max(Number(v.annualNOI) || 0, 0) / value) * 100 : 0;
+    },
+    formula: "Cap rate = (annual net operating income / property value) x 100",
+    resultLabel: "Capitalization rate",
+    unit: "%",
+    lastUpdated: "July 2026"
+  },
+  {
+    id: "cash-on-cash-return-calculator",
+    slug: "cash-on-cash-return-calculator",
+    category: "real-estate",
+    title: "Cash-on-Cash Return Calculator",
+    description: "Compare annual pre-tax property cash flow with the cash invested in the property.",
+    fields: [
+      { name: "annualCashFlow", label: "Annual pre-tax cash flow", value: 12000 },
+      { name: "cashInvested", label: "Total cash invested", value: 80000 }
+    ],
+    compute: (v) => {
+      const invested = Math.max(Number(v.cashInvested) || 0, 0);
+      return invested > 0 ? (Number(v.annualCashFlow) || 0) / invested * 100 : 0;
+    },
+    formula: "Cash-on-cash return = (annual pre-tax cash flow / total cash invested) x 100",
+    resultLabel: "Cash-on-cash return",
+    unit: "%",
+    lastUpdated: "July 2026"
+  }
 ];
 
 export const getCalculator = (slug) => calculators.find((item) => item.slug === slug);
@@ -2071,3 +2180,4 @@ export const getCalculator = (slug) => calculators.find((item) => item.slug === 
 export const getCategory = (id) => categories.find((item) => item.id === id);
 
 export const calculatorsByCategory = (id) => calculators.filter((item) => item.category === id);
+

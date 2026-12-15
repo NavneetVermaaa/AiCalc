@@ -22,5 +22,18 @@ export const categories = [
     title: "Finance Calculators",
     metaTitle: "Finance, Loan, EMI & Investment Calculators — Free",
     description: "Free finance calculators for GST, EMI, loans, mortgages, SIP, compound interest, inflation, salary, profit margin, percentage, currency conversion, and everyday financial math."
+  },
+  {
+    id: "ecommerce",
+    title: "E-commerce Calculators",
+    metaTitle: "E-commerce Profit, Order Value & Inventory Calculators — Free",
+    description: "Free e-commerce calculators for average order value, product profit margin, and inventory turnover to help online sellers understand sales performance and stock efficiency."
+  },
+  {
+    id: "real-estate",
+    title: "Real Estate Calculators",
+    metaTitle: "Real Estate Rental Yield & Investment Calculators — Free",
+    description: "Free real estate investment calculators for rental yield, capitalization rate, and cash-on-cash return. Compare property income with purchase price and invested cash."
   }
 ];
+

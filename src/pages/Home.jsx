@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, BadgeCheck, Gauge, LineChart, Lock, Rocket, ShieldCheck, Wrench } from "lucide-react";
+import { ArrowRight, BadgeCheck, Building2, Gauge, LineChart, Lock, Rocket, ShieldCheck, ShoppingCart, Wrench } from "lucide-react";
 import SEO from "../components/SEO.jsx";
 import CurvedLoop from "../components/CurvedLoop.jsx";
 import GridMotionStrip from "../components/GridMotionStrip.jsx";
@@ -8,7 +8,7 @@ import { calculators, categories } from "../data/calculators.js";
 import { getPublishedPosts } from "../data/blogs.js";
 import { faqSchema, organizationSchema, webApplicationSchema, webSiteSchema } from "../utils/schema.js";
 
-const iconMap = { ai: Gauge, startup: Rocket, marketing: LineChart, finance: Wrench };
+const iconMap = { ai: Gauge, startup: Rocket, marketing: LineChart, finance: Wrench, ecommerce: ShoppingCart, "real-estate": Building2 };
 
 const popularSlugs = [
   "openai-cost-calculator",
@@ -23,7 +23,9 @@ const examples = {
   ai: "Estimate GPT spend before launch.",
   startup: "Check MRR, CAC, runway, and LTV.",
   marketing: "Compare ROAS, CPC, CPA, and CTR.",
-  finance: "Run EMI, GST, SIP, and margin math."
+  finance: "Run EMI, GST, SIP, and margin math.",
+  ecommerce: "Track order value, product margin, and stock turnover.",
+  "real-estate": "Estimate rental yield and property investment returns."
 };
 
 const trustItems = [
@@ -47,8 +49,8 @@ export default function Home() {
   return (
     <>
       <SEO
-        title="AI, SaaS, Startup, Finance & Marketing Calculators - Calcio"
-        description="Free AI, SaaS, startup, marketing and finance calculators with transparent formulas and practical examples. Calculate ROI, CAC, LTV, MRR, API costs, ROAS and more."
+        title="AI, Business, Finance & Property Calculators - CalcioCalc"
+        description="Free AI, startup, marketing, finance, e-commerce, and real estate calculators with transparent formulas and practical examples."
         schema={[webSiteSchema, organizationSchema, webApplicationSchema, faqSchema(homepageFaqs)]}
       />
 
@@ -75,7 +77,7 @@ export default function Home() {
         <div className="container-page relative z-10 grid min-h-[calc(100svh-4rem)] items-center gap-10 py-12 lg:grid-cols-[1fr_0.9fr] lg:py-10">
           <div className="home-hero-copy">
             <div className="hero-glass-card -translate-y-[50px] mb-[-38px] mx-auto lg:mx-0">
-              <p className="text-[14px] font-semibold tracking-[0.14em] text-[#5ed29c]">[ 60+ TOOLS ]</p>
+              <p className="text-[14px] font-semibold tracking-[0.14em] text-[#5ed29c]">[ 65+ TOOLS ]</p>
               <p className="mt-2 text-[18px] font-semibold leading-tight text-white">Clear formulas for <span className="font-instrument italic text-[#5ed29c]">better</span> decisions.</p>
               <p className="mt-2 text-[11px] leading-4 text-white/65">Free tools. Private inputs. Visible formulas.</p>
               <div className="mt-3 h-px w-10 bg-[#5ed29c]/70" />
@@ -88,7 +90,7 @@ export default function Home() {
                 Numbers that move your business<span className="text-[#5ed29c]">.</span>
               </h1>
               <p className="mt-5 max-w-2xl text-sm leading-7 text-white/70 sm:text-base">
-                Estimate AI costs, SaaS metrics, campaign returns, and finance numbers. No signup, no paywall, no hidden math.
+                Estimate AI costs, SaaS metrics, campaign returns, finance, e-commerce, and property numbers. No signup, no paywall, no hidden math.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
                 <Link to="/search" className="hero-cta">
@@ -101,7 +103,7 @@ export default function Home() {
               <dl className="mx-auto mt-9 grid max-w-xl grid-cols-3 gap-4 border-y border-white/10 py-4 text-left lg:mx-0">
                 <div>
                   <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/45">Library</dt>
-                  <dd className="mt-1 text-xl font-black text-white">60+</dd>
+                  <dd className="mt-1 text-xl font-black text-white">65+</dd>
                 </div>
                 <div>
                   <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/45">Cost</dt>
@@ -198,7 +200,7 @@ export default function Home() {
         <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
             <p className="eyebrow">Who it helps</p>
-            <h2 className="mt-3 text-3xl font-black text-white">One library for AI, SaaS, marketing, and finance checks.</h2>
+            <h2 className="mt-3 text-3xl font-black text-white">One library for business, money, and property decisions.</h2>
             <p className="mt-4 leading-7 text-slate-300">
               Use CalcioCalc when you need a fast estimate, a visible formula, and a plain-English example before you make a decision.
             </p>

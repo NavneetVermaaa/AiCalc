@@ -18,6 +18,7 @@ const CalculatorAiPage = lazy(() => import("./pages/CalculatorAiPage.jsx"));
 const CalculatorStartupPage = lazy(() => import("./pages/CalculatorStartupPage.jsx"));
 const CalculatorMarketingPage = lazy(() => import("./pages/CalculatorMarketingPage.jsx"));
 const CalculatorFinancePage = lazy(() => import("./pages/CalculatorFinancePage.jsx"));
+const CalculatorPage = lazy(() => import("./pages/CalculatorPage.jsx"));
 const BlogListPage = lazy(() => import("./pages/BlogListPage.jsx"));
 const BlogPostPage = lazy(() => import("./pages/BlogPostPage.jsx"));
 const BlogCategoryPage = lazy(() => import("./pages/BlogCategoryPage.jsx"));
@@ -35,7 +36,9 @@ const CALCULATOR_PAGES = {
   ai: CalculatorAiPage,
   startup: CalculatorStartupPage,
   marketing: CalculatorMarketingPage,
-  finance: CalculatorFinancePage
+  finance: CalculatorFinancePage,
+  ecommerce: CalculatorPage,
+  "real-estate": CalculatorPage
 };
 
 function CalculatorRouter() {
@@ -75,3 +78,4 @@ createRoot(document.getElementById("root")).render(
     </HelmetProvider>
   </React.StrictMode>
 );
+
